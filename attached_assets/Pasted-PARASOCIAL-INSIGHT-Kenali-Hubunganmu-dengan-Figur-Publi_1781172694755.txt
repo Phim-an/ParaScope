@@ -1,0 +1,421 @@
+PARASOCIAL INSIGHT
+
+"Kenali Hubunganmu dengan Figur Publik di Era Digital"
+
+
+---
+
+A. Gambaran Umum Konsep
+
+Parasocial Insight adalah website psikologi digital yang dirancang untuk membantu pengguna memahami, mengukur, dan mengelola hubungan parasosial (parasocial relationship) dengan influencer, selebriti, idol K-pop, streamer, YouTuber, maupun content creator.
+
+Website ini berangkat dari fenomena meningkatnya keterikatan emosional masyarakat terhadap figur publik akibat intensitas penggunaan media sosial. Banyak pengguna merasa sangat dekat dengan figur yang mereka ikuti, bahkan hingga memengaruhi emosi, keputusan, waktu, dan perilaku konsumsi mereka.
+
+Website ini tidak bertujuan menghilangkan fandom atau kekaguman terhadap figur publik, melainkan membantu pengguna memahami batas antara kekaguman yang sehat dan ketergantungan emosional yang berlebihan.
+
+
+---
+
+B. Latar Belakang Masalah
+
+Media sosial telah mengubah cara individu berinteraksi dengan figur publik. Saat ini seseorang dapat mengikuti kehidupan idol, influencer, atau streamer selama 24 jam melalui Instagram, TikTok, YouTube, X, dan platform lainnya.
+
+Di Indonesia, pengguna media sosial terus meningkat. Data laporan We Are Social & Meltwater (2025) menunjukkan jumlah pengguna media sosial di Indonesia mencapai lebih dari 140 juta pengguna aktif. Penggunaan media sosial yang tinggi meningkatkan peluang terbentuknya hubungan parasosial antara pengguna dan figur media.
+
+Fenomena ini semakin terlihat pada:
+
+Penggemar K-Pop
+
+Fans influencer
+
+Penggemar streamer/game streamer
+
+Penggemar selebriti
+
+Pengikut content creator
+
+
+Dalam beberapa kasus, hubungan parasosial dapat menyebabkan:
+
+Ketergantungan emosional
+
+Penurunan produktivitas
+
+Perilaku konsumtif (membeli merchandise, gift, donasi berlebihan)
+
+Gangguan hubungan sosial nyata
+
+Kecemasan ketika figur publik mendapat kritik atau masalah
+
+Kesedihan berlebihan ketika figur publik hiatus atau meninggal
+
+
+Di sisi lain, banyak pengguna tidak menyadari bahwa mereka sedang mengalami keterikatan emosional yang tinggi terhadap figur publik karena menganggap hal tersebut sebagai hal yang normal dalam fandom.
+
+Oleh karena itu diperlukan sebuah media berbasis psikologi dan teknologi yang dapat membantu masyarakat mengenali, mengukur, serta mengelola hubungan parasosial secara sehat.
+
+
+---
+
+C. Rumusan Masalah
+
+1. Bagaimana tingkat hubungan parasosial pengguna terhadap figur publik?
+
+
+2. Apakah pengguna memiliki kecenderungan ketergantungan emosional terhadap figur media?
+
+
+3. Bagaimana meningkatkan kesadaran pengguna mengenai hubungan parasosial yang sehat?
+
+
+4. Bagaimana teknologi dapat digunakan untuk membantu individu memahami perilaku media mereka?
+
+
+
+
+---
+
+D. Tujuan Website
+
+Tujuan Umum
+
+Meningkatkan literasi psikologis masyarakat mengenai hubungan parasosial di era media digital.
+
+Tujuan Khusus
+
+Mengidentifikasi tingkat hubungan parasosial pengguna.
+
+Memberikan edukasi mengenai dampak hubungan parasosial.
+
+Membantu pengguna membangun hubungan media yang sehat.
+
+Menyediakan ruang refleksi diri mengenai penggunaan media sosial.
+
+
+
+---
+
+E. Target Pengguna
+
+Primer
+
+Remaja usia 15–24 tahun
+
+Mahasiswa
+
+Pengguna aktif media sosial
+
+
+Sekunder
+
+Penggemar K-Pop
+
+Penggemar influencer
+
+Penggemar streamer
+
+Komunitas fandom
+
+
+
+---
+
+F. Landasan Teori Psikologi
+
+1. Parasocial Interaction Theory
+
+Horton & Wohl (1956)
+
+Menjelaskan bahwa individu dapat membentuk hubungan seolah-olah interpersonal dengan figur media meskipun hubungan tersebut hanya berlangsung satu arah.
+
+
+---
+
+2. Attachment Theory
+
+Bowlby
+
+Menjelaskan bahwa kebutuhan akan kedekatan emosional dapat membuat seseorang membangun keterikatan terhadap figur publik.
+
+
+---
+
+3. Social Comparison Theory
+
+Festinger (1954)
+
+Pengguna sering membandingkan kehidupan mereka dengan kehidupan idol atau influencer yang mereka ikuti.
+
+
+---
+
+4. Uses and Gratifications Theory
+
+Menjelaskan bahwa media digunakan untuk memenuhi kebutuhan:
+
+Hiburan
+
+Identitas diri
+
+Informasi
+
+Hubungan sosial
+
+
+
+---
+
+G. Solusi yang Ditawarkan
+
+Website menyediakan sistem asesmen dan edukasi mengenai hubungan parasosial sehingga pengguna dapat memahami kondisi dirinya secara lebih objektif.
+
+
+---
+
+H. Fitur Utama Website
+
+1. Parasocial Relationship Test
+
+Tes psikologi berbasis skala Likert.
+
+Contoh Item
+
+Aspek Afektif
+
+Saya merasa sedih ketika figur yang saya sukai mendapat kritik.
+
+Saya merasa bahagia ketika figur tersebut mencapai kesuksesan.
+
+
+Aspek Kognitif
+
+Saya sering memikirkan kehidupan figur yang saya ikuti.
+
+Saya ingin mengetahui aktivitas mereka setiap hari.
+
+
+Aspek Perilaku
+
+Saya menghabiskan banyak waktu untuk mengikuti aktivitas mereka.
+
+Saya sering membeli produk karena direkomendasikan figur tersebut.
+
+
+
+---
+
+2. Insight Dashboard
+
+Menampilkan hasil asesmen.
+
+Output:
+
+Tingkat Parasocial Relationship
+
+Rendah
+
+Sedang
+
+Tinggi
+
+Sangat Tinggi
+
+
+Analisis Dimensi
+
+Emosional
+
+Kognitif
+
+Perilaku
+
+
+Grafik Visual
+
+Radar chart atau progress chart.
+
+
+---
+
+3. Digital Attachment Score
+
+Skor yang menunjukkan seberapa besar keterikatan pengguna terhadap figur media.
+
+Misalnya:
+
+0–25 = Healthy Admiration
+
+26–50 = Moderate Attachment
+
+51–75 = Strong Attachment
+
+76–100 = High Dependency
+
+
+
+---
+
+4. Healthy Fandom Center
+
+Berisi psikoedukasi:
+
+Materi:
+
+Apa itu parasocial relationship?
+
+Tanda hubungan parasosial sehat
+
+Tanda hubungan parasosial berlebihan
+
+Dampak psikologis fandom
+
+Menjaga keseimbangan dunia nyata dan digital
+
+
+
+---
+
+5. Self Reflection Journal
+
+Pengguna menulis refleksi diri.
+
+Contoh pertanyaan:
+
+Mengapa saya menyukai figur ini?
+
+Apa manfaat yang saya dapatkan?
+
+Apakah hubungan ini memengaruhi aktivitas saya?
+
+
+
+---
+
+6. Reality Check Challenge
+
+Program pengembangan diri selama 7 hari.
+
+Hari 1
+
+Hitung waktu yang digunakan untuk mengikuti figur favorit.
+
+Hari 2
+
+Kurangi screen time 15%.
+
+Hari 3
+
+Lakukan aktivitas offline selama 1 jam.
+
+Hari 4
+
+Interaksi dengan teman secara langsung.
+
+Dan seterusnya.
+
+
+---
+
+7. Community Forum
+
+Diskusi anonim mengenai:
+
+Pengalaman fandom
+
+Kesehatan mental
+
+Hubungan parasosial
+
+
+
+---
+
+8. AI Insight (Fitur Premium)
+
+Pengguna dapat menuliskan:
+
+> "Saya merasa sedih ketika idol saya hiatus."
+
+
+
+AI akan memberikan analisis psikologis sederhana dan rekomendasi coping yang sesuai.
+
+
+---
+
+I. Struktur Halaman Website
+
+Home
+
+Hero section
+
+Penjelasan singkat
+
+Tombol mulai tes
+
+
+About Parasocial
+
+Definisi
+
+Dampak
+
+Infografis
+
+
+Take Assessment
+
+Tes hubungan parasosial
+
+
+Dashboard
+
+Hasil tes
+
+
+Learn Center
+
+Artikel
+
+Video edukasi
+
+
+Journal
+
+Refleksi diri
+
+
+Challenge
+
+Program pengembangan diri
+
+
+Community
+
+Forum diskusi
+
+
+Profile
+
+Riwayat hasil asesmen
+
+
+
+---
+
+J. Keunggulan Inovasi
+
+✅ Menggabungkan psikologi dan media digital.
+✅ Topik sangat dekat dengan generasi Z.
+✅ Jarang diangkat dalam proyek website psikologi.
+✅ Memiliki unsur asesmen, edukasi, dan intervensi ringan.
+✅ Dapat dikembangkan menjadi penelitian psikologi media, UI/UX project, PKM, maupun startup digital.
+
+
+---
+
+Judul yang Cocok
+
+"Parasocial Insight: Website Asesmen dan Psikoedukasi untuk Meningkatkan Kesadaran Hubungan Parasosial yang Sehat pada Pengguna Media Sosial"
+
+Judul ini sudah cukup akademis, relevan dengan psikologi media, dan memiliki solusi teknologi (website) yang jelas.

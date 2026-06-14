@@ -8,56 +8,69 @@ export default function About() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <h1 className="text-4xl md:text-5xl font-serif font-bold tracking-tight mb-6">
-          Understanding Parasocial Relationships
-        </h1>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold tracking-tight mb-6 text-primary text-left">
+          Memahami Hubungan Parasosial
+        </h2>
         
-        <div className="prose prose-lg dark:prose-invert prose-headings:font-serif prose-p:text-muted-foreground">
-          <p className="lead text-xl text-foreground font-medium">
-            A parasocial relationship is a one-sided connection where one person extends emotional energy, interest and time, while the other party (the persona) is completely unaware of their existence.
-          </p>
+        <p className="font-sans text-muted-foreground text-lg mb-10 text-left">
+          Hubungan parasosial adalah hubungan satu arah ketika seseorang merasa dekat dengan idola, kreator, atau figur publik tertentu, meskipun mereka sebenarnya tidak mengenal kita secara pribadi. Hubungan ini bisa membuat kita menghabiskan waktu, perhatian, dan perasaan untuk mengikuti mereka.
+        </p>
 
-          <div className="my-12 p-8 bg-card border border-border/50 rounded-3xl shadow-sm">
-            <h3 className="text-2xl font-serif font-bold mt-0 mb-4 text-foreground">Why it matters today</h3>
-            <p className="m-0 text-muted-foreground">
-              With social media, VLive, fan calls, and behind-the-scenes content, the illusion of intimacy is stronger than ever. Creators and idols feel like our friends. We know what they eat, how they laugh, and when they are sad. It is completely natural to feel attached.
+        <div className="bg-white border border-gray-100 rounded-3xl shadow-[0_4px_24px_rgba(0,0,0,0.03)] p-8 mb-16">
+          <h3 className="text-2xl font-serif font-bold mb-4 text-primary">
+            Mengapa Hal Ini Penting Saat Ini?
+          </h3>
+          <p className="font-sans text-muted-foreground leading-relaxed">
+            Di era media sosial, kita bisa melihat kehidupan idola atau kreator favorit hampir setiap hari melalui unggahan, siaran langsung, atau konten di balik layar. Hal ini membuat mereka terasa lebih dekat, seolah-olah seperti teman sendiri. Kita jadi tahu keseharian mereka, kebiasaan mereka, bahkan ikut merasakan saat mereka senang atau sedih. Karena itu, wajar jika kita merasa memiliki kedekatan dengan mereka.
+          </p>
+        </div>
+
+        <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-primary text-left">
+          Empat Dimensi
+        </h2>
+        <p className="font-sans text-lg text-muted-foreground mb-8">
+          Untuk memahami seberapa besar keterikatan parasosial seseorang, kami melihat empat aspek yang sering muncul dalam hubungan dengan idola, kreator, atau figur favorit:
+        </p>
+
+        <div className="grid gap-4 mb-16">
+          <div className="p-6 rounded-2xl bg-[#EBF4FF]">
+            <h4 className="text-xl font-bold font-serif mb-2 text-[#004a77]">Interest</h4>
+            <p className="font-sans text-[#004a77]/80 leading-relaxed">
+              Dimensi ini menggambarkan seberapa besar ketertarikanmu terhadap idola atau kreator favorit, termasuk ketertarikan pada konten, karya, dan berbagai hal yang mereka lakukan.
+            </p>
+          </div>
+          
+          <div className="p-6 rounded-2xl bg-[#F5F3FF]">
+            <h4 className="text-xl font-bold font-serif mb-2 text-[#4C1D95]">Identification</h4>
+            <p className="font-sans text-[#4C1D95]/80 leading-relaxed">
+              Dimensi ini menunjukkan seberapa jauh kamu merasa memiliki kesamaan atau merasa lebih terhubung secara pribadi dengan idola favoritmu, baik dari cara berpikir, kepribadian, maupun pengalaman tertentu.
             </p>
           </div>
 
-          <h2>The Three Dimensions</h2>
-          <p>
-            When we measure parasocial attachment, we look at three specific areas of your psychological experience:
-          </p>
-
-          <div className="grid gap-6 not-prose mt-8">
-            <div className="p-6 bg-primary/5 border border-primary/10 rounded-2xl">
-              <h4 className="text-lg font-bold font-serif text-primary mb-2">Affective (Emotional)</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                How much your mood relies on the figure. Do you feel genuine anxiety when they go on hiatus? Do you feel protective anger when they are criticized?
-              </p>
-            </div>
-            
-            <div className="p-6 bg-secondary/10 border border-secondary/20 rounded-2xl">
-              <h4 className="text-lg font-bold font-serif text-secondary-foreground mb-2">Cognitive (Mental)</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                How much mental real estate they occupy. Do you frequently imagine conversations with them? Do you feel like you truly "know" them personally?
-              </p>
-            </div>
-
-            <div className="p-6 bg-accent border border-accent-foreground/10 rounded-2xl">
-              <h4 className="text-lg font-bold font-serif text-accent-foreground mb-2">Behavioral (Actions)</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                How this attachment changes your actions. Do you lose sleep to watch their live streams? Do you buy products just because they endorsed them? Do you neglect real-life duties for fandom activities?
-              </p>
-            </div>
+          <div className="p-6 rounded-2xl bg-[#ECFDF5]">
+            <h4 className="text-xl font-bold font-serif mb-2 text-[#065F46]">Interaction</h4>
+            <p className="font-sans text-[#065F46]/80 leading-relaxed">
+              Dimensi ini menggambarkan seberapa kuat perasaan kedekatan sosial yang kamu rasakan, misalnya ketika idola favorit terasa seperti teman atau seseorang yang dekat denganmu.
+            </p>
           </div>
 
-          <h2 className="mt-12">Is it inherently bad?</h2>
+          <div className="p-6 rounded-2xl bg-[#FFFBEB]">
+            <h4 className="text-xl font-bold font-serif mb-2 text-[#92400E]">Knowledge</h4>
+            <p className="font-sans text-[#92400E]/80 leading-relaxed">
+              Dimensi ini menunjukkan seberapa besar keinginanmu untuk mengetahui berbagai hal tentang idola favorit, mulai dari aktivitas sehari-hari, minat, hingga informasi terbaru mengenai mereka.
+            </p>
+          </div>
+        </div>
+
+        <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6 text-primary text-left">
+          Apakah hubungan seperti ini selalu buruk?
+        </h2>
+        <div className="space-y-4 font-sans text-muted-foreground leading-relaxed text-lg pb-12">
           <p>
-            <strong>No.</strong> Parasocial relationships can provide comfort, inspiration, a sense of belonging, and genuine joy. They only become problematic when they cross from "Healthy Admiration" into "High Dependency" — where the one-sided relationship begins to eclipse real-life relationships, responsibilities, and emotional stability.
+            <strong className="text-foreground">Tidak.</strong> Menyukai idola atau kreator favorit dan merasa dekat dengan mereka adalah hal yang wajar. Hubungan parasosial bisa memberikan rasa nyaman, inspirasi, kebahagiaan, bahkan membuatmu merasa menjadi bagian dari sebuah komunitas. Namun, hubungan ini bisa menjadi masalah jika mulai membuatmu terlalu bergantung, mengabaikan hubungan di dunia nyata, melupakan tanggung jawab, atau memengaruhi kondisi emosimu
           </p>
           <p>
-            Parasocial Insight was built to help you examine where you stand. By measuring your attachment, you can enjoy your fandoms mindfully, without losing yourself in the process.
+            ParaScope hadir untuk membantumu memahami seberapa besar keterikatanmu dengan idola atau figur favorit. Dengan mengenali posisimu, kamu tetap bisa menikmati dunia fandom dengan lebih sadar dan sehat, tanpa kehilangan dirimu sendiri di tengah prosesnya.
           </p>
         </div>
       </motion.div>

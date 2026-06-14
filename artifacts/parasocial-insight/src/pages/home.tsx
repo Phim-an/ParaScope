@@ -8,16 +8,17 @@ export default function Home() {
     <div className="flex flex-col gap-24 pb-16">
       {/* Hero Section */}
       <section className="relative pt-12 md:pt-24 flex flex-col items-center text-center">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-background to-background" />
         
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-8"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium mb-8"
+          style={{ backgroundColor: "#EBF4FF", color: "#004a77" }}
         >
           <Brain className="w-4 h-4" />
-          Understand your digital attachments
+          Kenali Hubungan Digitalmu
         </motion.div>
 
         <motion.h1
@@ -26,32 +27,32 @@ export default function Home() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-4xl md:text-6xl lg:text-7xl font-bold font-serif max-w-4xl tracking-tight text-foreground"
         >
-          Examine your love with <span className="text-primary italic">curiosity</span>, not judgment.
+          Yuk, pahami rasa kagum dan kedekatanmu dengan rasa <em className="text-primary not-italic italic">keingintahuan</em>, tanpa menghakimi
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl"
+          className="mt-6 text-lg md:text-xl text-muted-foreground font-sans max-w-3xl"
         >
-          A thoughtful companion to help you understand your parasocial relationships with idols, creators, and influencers. Measure your attachment, reflect on your habits, and build a healthier digital life.
+          Teman yang siap membantu kamu memahami hubungan parasosial dengan idola, kreator, atau influencer favoritmu. Cari tahu seberapa dekat keterikatanmu, refleksikan kebiasaanmu, dan bangun hubungan yang lebih sehat dengan dunia digital
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+          className="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto font-sans"
         >
           <Link href="/assessment">
-            <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base rounded-full gap-2 shadow-lg shadow-primary/20">
-              Take the Assessment <ArrowRight className="w-4 h-4" />
+            <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base rounded-full gap-2 bg-primary text-white hover:bg-primary/90">
+              Mulai Asesmen <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>
           <Link href="/about">
-            <Button size="lg" variant="outline" className="w-full sm:w-auto h-14 px-8 text-base rounded-full border-border/50 bg-background/50 backdrop-blur">
-              Learn More
+            <Button size="lg" variant="outline" className="w-full sm:w-auto h-14 px-8 text-base rounded-full border border-border/50 bg-white text-foreground hover:bg-gray-50">
+              Pelajari Lebih Lanjut
             </Button>
           </Link>
         </motion.div>
@@ -64,17 +65,17 @@ export default function Home() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="bg-card border border-card-border p-8 rounded-3xl shadow-sm relative overflow-hidden group"
+          className="bg-white border border-gray-100 p-8 rounded-3xl shadow-[0_4px_24px_rgba(0,0,0,0.03)] relative overflow-hidden group"
         >
-          <div className="absolute top-0 right-0 p-8 opacity-5 transition-opacity group-hover:opacity-10">
-            <Compass className="w-32 h-32" />
+          <div className="absolute -top-4 -right-4 p-8 opacity-5 text-[#004a77]">
+            <Compass className="w-40 h-40" />
           </div>
-          <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary">
+          <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-[#004a77]" style={{ backgroundColor: "#EBF4FF" }}>
             <Compass className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-serif font-bold mb-3">Self-Discovery</h3>
-          <p className="text-muted-foreground leading-relaxed">
-            Take our psychological assessment to uncover your Digital Attachment Score across affective, cognitive, and behavioral dimensions.
+          <h3 className="text-xl font-serif font-bold mb-3 text-foreground">Penemuan Diri</h3>
+          <p className="text-muted-foreground font-sans leading-relaxed text-sm">
+            Ikuti asesmen untuk mengetahui seberapa besar keterikatanmu dengan idola atau kreator favorit. Hasilnya akan membantu kamu memahami berbagai aspek hubungan parasosialmu, mulai dari dimensi interest, knowledge, identification, dan interaction.
           </p>
         </motion.div>
 
@@ -83,17 +84,17 @@ export default function Home() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="bg-card border border-card-border p-8 rounded-3xl shadow-sm relative overflow-hidden group"
+          className="bg-white border border-gray-100 p-8 rounded-3xl shadow-[0_4px_24px_rgba(0,0,0,0.03)] relative overflow-hidden group"
         >
-          <div className="absolute top-0 right-0 p-8 opacity-5 transition-opacity group-hover:opacity-10">
-            <Heart className="w-32 h-32" />
+          <div className="absolute -top-4 -right-4 p-8 opacity-5 text-[#16a34a]">
+            <Heart className="w-40 h-40" />
           </div>
-          <div className="w-12 h-12 bg-secondary/20 rounded-2xl flex items-center justify-center mb-6 text-secondary-foreground">
+          <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-[#16a34a]" style={{ backgroundColor: "#ECFDF5" }}>
             <Heart className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-serif font-bold mb-3">Mindful Reflection</h3>
-          <p className="text-muted-foreground leading-relaxed">
-            Use our guided journal and 7-day reality check challenge to maintain a healthy emotional distance while still supporting your favorites.
+          <h3 className="text-xl font-serif font-bold mb-3 text-foreground">Refleksi Diri</h3>
+          <p className="text-muted-foreground font-sans leading-relaxed text-sm">
+            Gunakan panduan refleksi dan challenge 7 hari untuk membantu menjaga hubungan yang lebih sehat dengan idola favoritmu, tanpa kehilangan kesenangan menjadi seorang penggemar.
           </p>
         </motion.div>
 
@@ -102,17 +103,17 @@ export default function Home() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-card border border-card-border p-8 rounded-3xl shadow-sm relative overflow-hidden group"
+          className="bg-white border border-gray-100 p-8 rounded-3xl shadow-[0_4px_24px_rgba(0,0,0,0.03)] relative overflow-hidden group"
         >
-          <div className="absolute top-0 right-0 p-8 opacity-5 transition-opacity group-hover:opacity-10">
-            <Users className="w-32 h-32" />
+          <div className="absolute -top-4 -right-4 p-8 opacity-5 text-[#6b7280]">
+            <Users className="w-40 h-40" />
           </div>
-          <div className="w-12 h-12 bg-accent/50 rounded-2xl flex items-center justify-center mb-6 text-accent-foreground">
+          <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-[#6b7280]" style={{ backgroundColor: "#F3F4F6" }}>
             <Users className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-serif font-bold mb-3">Community</h3>
-          <p className="text-muted-foreground leading-relaxed">
-            Share experiences and strategies anonymously with others who understand the modern fandom experience.
+          <h3 className="text-xl font-serif font-bold mb-3 text-foreground">Komunitas</h3>
+          <p className="text-muted-foreground font-sans leading-relaxed text-sm">
+            Bagikan pengalamanmu secara anonim dengan sesama penggemar yang memiliki pengalaman serupa denganmu
           </p>
         </motion.div>
       </section>

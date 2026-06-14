@@ -1,18 +1,18 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { Brain, BookOpen, Compass, PenTool, Target, Users, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
-  { href: "/about", label: "About", icon: BookOpen },
-  { href: "/assessment", label: "Assessment", icon: Compass },
-  { href: "/dashboard", label: "Dashboard", icon: Brain },
-  { href: "/learn", label: "Learn", icon: BookOpen },
-  { href: "/journal", label: "Journal", icon: PenTool },
-  { href: "/challenge", label: "Challenge", icon: Target },
-  { href: "/community", label: "Community", icon: Users },
+  { href: "/about", label: "Tentang Kami" },
+  { href: "/assessment", label: "Asesmen" },
+  { href: "/dashboard", label: "Dasbor" },
+  { href: "/learn", label: "Pelajari" },
+  { href: "/journal", label: "Jurnal" },
+  { href: "/challenge", label: "Tantangan" },
+  { href: "/community", label: "Komunitas" },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -21,14 +21,19 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20 selection:text-primary">
-      <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
-            <div className="bg-primary/10 p-2 rounded-xl text-primary">
-              <Brain className="w-5 h-5" />
-            </div>
-            <span className="font-serif font-semibold text-lg tracking-tight text-foreground">
-              Parasocial Insight
+            <img src="/logo-parascope.png" alt="ParaScope" className="w-8 h-8 object-contain" />
+            <span 
+              className="font-serif font-semibold text-xl tracking-tight"
+              style={{
+                background: "linear-gradient(135deg, #004a77, #0077b6)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent"
+              }}
+            >
+              ParaScope
             </span>
           </Link>
 
@@ -40,8 +45,8 @@ export function Layout({ children }: { children: ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm font-medium transition-colors hover:text-primary ${
-                    isActive ? "text-primary" : "text-muted-foreground"
+                  className={`text-sm font-sans transition-colors ${
+                    isActive ? "text-primary font-medium" : "text-gray-500 hover:text-primary"
                   }`}
                 >
                   {item.label}
@@ -57,7 +62,7 @@ export function Layout({ children }: { children: ReactNode }) {
             className="md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 text-gray-500" /> : <Menu className="w-5 h-5 text-gray-500" />}
           </Button>
         </div>
       </header>
@@ -79,13 +84,12 @@ export function Layout({ children }: { children: ReactNode }) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-sans transition-colors ${
                       isActive
-                        ? "bg-primary/10 text-primary"
-                        : "text-muted-foreground hover:bg-muted/50 hover:text-primary"
+                        ? "bg-primary/10 text-primary font-medium"
+                        : "text-gray-500 hover:bg-muted/50 hover:text-primary"
                     }`}
                   >
-                    <item.icon className="w-4 h-4" />
                     {item.label}
                   </Link>
                 );
@@ -110,14 +114,14 @@ export function Layout({ children }: { children: ReactNode }) {
         </AnimatePresence>
       </main>
 
-      <footer className="w-full border-t border-border/50 bg-background/50 py-8 md:py-12 mt-auto">
+      <footer className="w-full border-t border-gray-100 bg-white py-8 md:py-12 mt-auto">
         <div className="container mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-2">
-            <Brain className="w-4 h-4 text-muted-foreground" />
-            <span className="text-sm text-muted-foreground font-medium">Parasocial Insight</span>
+          <div className="flex items-center gap-2 text-sm text-gray-500 font-sans">
+            <img src="/logo-parascope.png" alt="ParaScope" className="w-4 h-4 object-contain grayscale opacity-60" />
+            <span>ParaScope</span>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Explore your digital connections with curiosity.
+          <p className="text-sm text-gray-500 font-sans italic">
+            Jelajahi koneksi digital Anda dengan rasa ingin tahu.
           </p>
         </div>
       </footer>

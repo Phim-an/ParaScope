@@ -32,44 +32,43 @@ export default function ArticleDetail() {
 
   if (error || !article) {
     return (
-      <div className="max-w-3xl mx-auto text-center py-20">
-        <h2 className="text-2xl font-bold mb-4">Article not found</h2>
+      <div className="max-w-3xl mx-auto text-center py-20 font-sans">
+        <h2 className="text-2xl font-serif font-bold mb-4 text-primary">Artikel tidak ditemukan</h2>
         <Link href="/learn">
-          <Button>Back to Learn Center</Button>
+          <Button className="rounded-full">Kembali ke Pusat Edukasi</Button>
         </Link>
       </div>
     );
   }
 
   return (
-    <article className="max-w-3xl mx-auto">
+    <article className="max-w-3xl mx-auto font-sans pb-16">
       <Link href="/learn">
-        <Button variant="ghost" className="mb-8 -ml-4 text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="w-4 h-4 mr-2" /> Back to Articles
+        <Button variant="ghost" className="mb-8 -ml-4 text-gray-500 hover:text-primary rounded-full">
+          <ArrowLeft className="w-4 h-4 mr-2" /> Kembali ke Artikel
         </Button>
       </Link>
 
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-6">
-          <span className="text-xs font-medium px-3 py-1 bg-secondary/20 text-secondary-foreground rounded-full">
+          <span className="text-xs font-medium px-3 py-1 bg-gray-100 text-gray-600 rounded-full">
             {article.category.replace(/_/g, ' ')}
           </span>
-          <span className="text-sm text-muted-foreground flex items-center gap-1 font-medium">
-            <Clock className="w-4 h-4" /> {article.readingTime} min read
+          <span className="text-sm text-gray-500 flex items-center gap-1 font-medium">
+            <Clock className="w-4 h-4" /> {article.readingTime} min
           </span>
         </div>
-        <h1 className="text-4xl md:text-5xl font-serif font-bold tracking-tight text-foreground leading-tight">
+        <h1 className="text-4xl md:text-5xl font-serif font-bold tracking-tight text-primary leading-tight">
           {article.title}
         </h1>
-        <p className="text-xl text-muted-foreground mt-6 leading-relaxed">
+        <p className="text-xl text-gray-500 mt-6 leading-relaxed">
           {article.summary}
         </p>
       </div>
 
-      <div className="w-full h-px bg-border/50 mb-10" />
+      <div className="w-full h-px bg-gray-200 mb-10" />
 
-      <div className="prose prose-lg dark:prose-invert prose-headings:font-serif max-w-none text-muted-foreground prose-p:leading-relaxed prose-a:text-primary">
-        {/* We're simulating markdown rendering here since the backend returns plain text/html */}
+      <div className="prose prose-lg prose-headings:font-serif max-w-none text-gray-600 prose-p:leading-relaxed prose-a:text-primary">
         <div dangerouslySetContent={{ __html: article.content.replace(/\n/g, '<br/>') }} />
       </div>
     </article>

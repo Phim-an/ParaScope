@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const QUESTIONS = [
@@ -66,13 +66,6 @@ export default function Assessment() {
     return 0;
   };
 
-  const isStepComplete = () => {
-    if (step === 0) return figureName.trim() !== "" && figureType !== "";
-    const offset = getStepOffset();
-    const currentQ = currentQuestions();
-    return currentQ.every((_, idx) => answers[offset + index] !== 0);
-  };
-
   const canProceed = () => {
     if (step === 0) return figureName.trim() !== "" && figureType !== "";
     const offset = getStepOffset();
@@ -96,8 +89,8 @@ export default function Assessment() {
       },
       onError: () => {
         toast({
-          title: "Error submitting assessment",
-          description: "Please try again later.",
+          title: "Kesalahan saat mengirim asesmen",
+          description: "Silakan coba lagi nanti.",
           variant: "destructive"
         });
       }
@@ -108,12 +101,12 @@ export default function Assessment() {
   const progress = ((step) / (totalSteps - 1)) * 100;
 
   return (
-    <div className="max-w-3xl mx-auto py-8">
+    <div className="max-w-3xl mx-auto py-8 font-sans">
       <div className="mb-8">
         <Progress value={progress} className="h-2" />
         <div className="flex justify-between mt-2 text-sm text-muted-foreground font-medium">
-          <span>{step === 0 ? "Profile" : step === 1 ? "Affective" : step === 2 ? "Cognitive" : "Behavioral"}</span>
-          <span>Step {step + 1} of {totalSteps}</span>
+          <span>{step === 0 ? "Profil" : step === 1 ? "Afektif" : step === 2 ? "Kognitif" : "Perilaku"}</span>
+          <span>Langkah {step + 1} dari {totalSteps}</span>
         </div>
       </div>
 
@@ -126,38 +119,38 @@ export default function Assessment() {
           transition={{ duration: 0.3 }}
         >
           {step === 0 && (
-            <Card className="border-none shadow-md bg-card/50 backdrop-blur">
+            <Card className="border-none shadow-md bg-white">
               <CardContent className="pt-8">
-                <h2 className="text-2xl font-serif font-bold mb-2">Who are we reflecting on today?</h2>
+                <h2 className="text-2xl font-serif font-bold mb-2 text-primary">Siapa yang akan kita refleksikan hari ini?</h2>
                 <p className="text-muted-foreground mb-8">
-                  Enter the name of the figure you follow closely. We will use this context for the assessment.
+                  Masukkan nama figur yang paling sering kamu ikuti. Kami akan menggunakan ini sebagai konteks untuk asesmen.
                 </p>
 
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="figureName">Name of the Figure</Label>
+                    <Label htmlFor="figureName">Nama Figur</Label>
                     <Input
                       id="figureName"
-                      placeholder="e.g. BTS, Taylor Swift, IShowSpeed"
+                      placeholder="cth. BTS, Taylor Swift, IShowSpeed"
                       value={figureName}
                       onChange={(e) => setFigureName(e.target.value)}
-                      className="h-12"
+                      className="h-12 bg-gray-50 border-gray-200"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label>Type of Figure</Label>
+                    <Label>Jenis Figur</Label>
                     <Select value={figureType} onValueChange={(val: any) => setFigureType(val)}>
-                      <SelectTrigger className="h-12">
-                        <SelectValue placeholder="Select a category" />
+                      <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
+                        <SelectValue placeholder="Pilih kategori" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="kpop_idol">K-Pop Idol</SelectItem>
+                        <SelectItem value="kpop_idol">Idol K-Pop</SelectItem>
                         <SelectItem value="influencer">Influencer</SelectItem>
-                        <SelectItem value="streamer">Streamer / VTuber</SelectItem>
-                        <SelectItem value="celebrity">Actor / Celebrity</SelectItem>
+                        <SelectItem value="streamer">Streamer</SelectItem>
+                        <SelectItem value="celebrity">Selebriti</SelectItem>
                         <SelectItem value="content_creator">Content Creator</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
+                        <SelectItem value="other">Lainnya</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -169,16 +162,16 @@ export default function Assessment() {
           {step > 0 && (
             <div className="space-y-8">
               <div className="mb-6">
-                <h2 className="text-2xl font-serif font-bold mb-2">
-                  {step === 1 ? "Part 1: Emotional Connection" : step === 2 ? "Part 2: Mental Occupation" : "Part 3: Behavioral Impact"}
+                <h2 className="text-2xl font-serif font-bold mb-2 text-primary">
+                  {step === 1 ? "Bagian 1: Koneksi Emosional" : step === 2 ? "Bagian 2: Keterlibatan Mental" : "Bagian 3: Dampak Perilaku"}
                 </h2>
-                <p className="text-muted-foreground">Read each statement and select how strongly you agree with it on a scale of 1 (Sangat Tidak Setuju) to 5 (Sangat Setuju).</p>
+                <p className="text-muted-foreground">Baca setiap pernyataan dan pilih seberapa setuju kamu dengan skala 1 (Sangat Tidak Setuju) hingga 5 (Sangat Setuju).</p>
               </div>
 
               {currentQuestions().map((q, idx) => {
                 const globalIndex = getStepOffset() + idx;
                 return (
-                  <Card key={globalIndex} className="border-none shadow-sm bg-card/50 backdrop-blur">
+                  <Card key={globalIndex} className="border border-gray-100 shadow-sm bg-white overflow-hidden">
                     <CardContent className="pt-6">
                       <p className="font-medium text-foreground mb-6 text-lg">{globalIndex + 1}. {q}</p>
                       
@@ -190,7 +183,7 @@ export default function Assessment() {
                             className={`flex flex-col items-center justify-center p-3 rounded-2xl border-2 transition-all ${
                               answers[globalIndex] === val 
                               ? "border-primary bg-primary/10 text-primary scale-105" 
-                              : "border-border/50 bg-background hover:border-primary/30 hover:bg-primary/5 text-muted-foreground"
+                              : "border-gray-100 bg-gray-50 hover:border-primary/30 hover:bg-primary/5 text-muted-foreground"
                             }`}
                           >
                             <span className="text-xl font-bold mb-1">{val}</span>
@@ -210,31 +203,31 @@ export default function Assessment() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-8 flex justify-between items-center">
+      <div className="mt-8 flex justify-between items-center font-sans">
         <Button
           variant="outline"
           onClick={() => setStep(step - 1)}
           disabled={step === 0 || createAssessment.isPending}
-          className="gap-2"
+          className="gap-2 rounded-full border-gray-200"
         >
-          <ArrowLeft className="w-4 h-4" /> Back
+          <ArrowLeft className="w-4 h-4" /> Sebelumnya
         </Button>
 
         {step < totalSteps - 1 ? (
           <Button
             onClick={() => setStep(step + 1)}
             disabled={!canProceed()}
-            className="gap-2 px-8"
+            className="gap-2 px-8 rounded-full"
           >
-            Next <ArrowRight className="w-4 h-4" />
+            Lanjut <ArrowRight className="w-4 h-4" />
           </Button>
         ) : (
           <Button
             onClick={handleSubmit}
             disabled={!canProceed() || createAssessment.isPending}
-            className="gap-2 px-8"
+            className="gap-2 px-8 rounded-full"
           >
-            {createAssessment.isPending ? "Submitting..." : "See Results"} <CheckCircle2 className="w-4 h-4" />
+            {createAssessment.isPending ? "Memuat..." : "Kirim Asesmen"} <CheckCircle2 className="w-4 h-4" />
           </Button>
         )}
       </div>

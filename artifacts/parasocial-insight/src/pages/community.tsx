@@ -14,10 +14,17 @@ import { formatDistanceToNow } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 
 const CATEGORY_COLORS: Record<string, string> = {
-  fandom_experience: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-  mental_health: "bg-secondary/20 text-secondary-foreground",
-  parasocial_relationship: "bg-primary/10 text-primary",
-  general: "bg-muted text-muted-foreground",
+  fandom_experience: "bg-blue-50 text-blue-600",
+  mental_health: "bg-green-50 text-green-600",
+  parasocial_relationship: "bg-[#EBF4FF] text-[#004a77]",
+  general: "bg-gray-100 text-gray-600",
+};
+
+const CATEGORY_LABELS: Record<string, string> = {
+  fandom_experience: "Pengalaman Fandom",
+  mental_health: "Kesehatan Mental",
+  parasocial_relationship: "Hubungan Parasosial",
+  general: "Umum",
 };
 
 export default function Community() {
@@ -39,7 +46,7 @@ export default function Community() {
       data: {
         category: newCategory,
         content: newContent.trim(),
-        nickname: newNickname.trim() || "Anonymous"
+        nickname: newNickname.trim() || "Anonim"
       }
     }, {
       onSuccess: () => {
@@ -47,10 +54,10 @@ export default function Community() {
         setNewContent("");
         setNewNickname("");
         queryClient.invalidateQueries({ queryKey: getListForumPostsQueryKey() });
-        toast({ title: "Post published." });
+        toast({ title: "Postingan diterbitkan." });
       },
       onError: () => {
-        toast({ title: "Failed to publish.", variant: "destructive" });
+        toast({ title: "Kesalahan.", variant: "destructive" });
       }
     });
   };
@@ -64,66 +71,67 @@ export default function Community() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="max-w-5xl mx-auto font-sans">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-10">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-serif font-bold tracking-tight mb-3">Community Forum</h1>
+          <h1 className="text-4xl font-serif font-bold tracking-tight mb-3 text-primary">Komunitas</h1>
           <p className="text-lg text-muted-foreground">
-            A safe, anonymous space to share your experiences, struggles, and breakthroughs with others who understand.
+            Ruang aman dan anonim untuk berbagi pengalaman dengan mereka yang mengerti.
           </p>
         </div>
         
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
             <Button size="lg" className="rounded-full gap-2 px-6 shadow-md">
-              <Plus className="w-4 h-4" /> New Post
+              <Plus className="w-4 h-4" /> Postingan Baru
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px] p-6">
+          <DialogContent className="sm:max-w-[500px] p-6 bg-white font-sans">
             <DialogHeader className="mb-4">
-              <DialogTitle className="text-2xl font-serif">Share Your Experience</DialogTitle>
+              <DialogTitle className="text-2xl font-serif text-primary">Bagikan Pengalamanmu</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium">Category</label>
+                <label className="text-sm font-medium">Kategori</label>
                 <Select value={newCategory} onValueChange={(val: any) => setNewCategory(val)}>
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-gray-50 border-gray-200">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="fandom_experience">Fandom Experience</SelectItem>
-                    <SelectItem value="mental_health">Mental Health</SelectItem>
-                    <SelectItem value="parasocial_relationship">Parasocial Relationship</SelectItem>
-                    <SelectItem value="general">General</SelectItem>
+                    <SelectItem value="fandom_experience">Pengalaman Fandom</SelectItem>
+                    <SelectItem value="mental_health">Kesehatan Mental</SelectItem>
+                    <SelectItem value="parasocial_relationship">Hubungan Parasosial</SelectItem>
+                    <SelectItem value="general">Umum</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               
               <div className="space-y-2">
-                <label className="text-sm font-medium">Message</label>
+                <label className="text-sm font-medium">Pesan</label>
                 <Textarea 
                   value={newContent}
                   onChange={(e) => setNewContent(e.target.value)}
-                  placeholder="What's on your mind? Keep it respectful and constructive."
-                  className="min-h-[150px] resize-none"
+                  placeholder="Apa yang sedang kamu pikirkan?"
+                  className="min-h-[150px] resize-none bg-gray-50 border-gray-200"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Nickname (Optional)</label>
+                <label className="text-sm font-medium">Nama Panggilan (Opsional)</label>
                 <Input 
                   value={newNickname}
                   onChange={(e) => setNewNickname(e.target.value)}
-                  placeholder="Anonymous by default"
+                  placeholder="Anonim secara default"
+                  className="bg-gray-50 border-gray-200"
                 />
               </div>
 
               <Button 
                 onClick={handleSubmit} 
                 disabled={!newContent.trim() || createPost.isPending}
-                className="w-full mt-2"
+                className="w-full mt-2 rounded-full"
               >
-                {createPost.isPending ? "Publishing..." : "Publish Post"}
+                {createPost.isPending ? "Memuat..." : "Kirim"}
               </Button>
             </div>
           </DialogContent>
@@ -137,11 +145,11 @@ export default function Community() {
       ) : posts && posts.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           {posts.map((post) => (
-            <Card key={post.id} className="border-none shadow-sm bg-card hover:shadow-md transition-shadow">
+            <Card key={post.id} className="border border-gray-100 shadow-sm bg-white hover:shadow-md transition-shadow rounded-3xl">
               <CardHeader className="pb-3 pt-6 px-6">
                 <div className="flex justify-between items-start gap-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-muted-foreground font-medium text-xs">
+                    <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 font-medium text-xs">
                       {post.nickname.charAt(0).toUpperCase()}
                     </div>
                     <div>
@@ -153,12 +161,12 @@ export default function Community() {
                     </div>
                   </div>
                   <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${CATEGORY_COLORS[post.category] || CATEGORY_COLORS.general}`}>
-                    {post.category.replace(/_/g, ' ')}
+                    {CATEGORY_LABELS[post.category] || CATEGORY_LABELS.general}
                   </span>
                 </div>
               </CardHeader>
               <CardContent className="px-6 pb-4">
-                <p className="text-muted-foreground leading-relaxed text-sm md:text-base whitespace-pre-wrap">
+                <p className="text-gray-600 leading-relaxed text-sm md:text-base whitespace-pre-wrap">
                   {post.content}
                 </p>
               </CardContent>
@@ -168,7 +176,7 @@ export default function Community() {
                   size="sm" 
                   onClick={() => handleLike(post.id)}
                   disabled={likePost.isPending}
-                  className="text-muted-foreground hover:text-primary hover:bg-primary/10 gap-2 rounded-full px-4"
+                  className="text-gray-400 hover:text-primary hover:bg-primary/5 gap-2 rounded-full px-4"
                 >
                   <Heart className="w-4 h-4" /> {post.likes}
                 </Button>
@@ -177,12 +185,12 @@ export default function Community() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 px-4 border border-dashed border-border/50 rounded-3xl bg-card">
-          <MessageSquare className="w-12 h-12 mx-auto text-muted-foreground/30 mb-4" />
-          <h3 className="text-xl font-serif font-bold text-foreground mb-2">No posts yet</h3>
-          <p className="text-muted-foreground max-w-sm mx-auto mb-6">Be the first to share your thoughts and start a meaningful conversation.</p>
-          <Button onClick={() => setIsOpen(true)} variant="outline" className="rounded-full">
-            Start a discussion
+        <div className="text-center py-20 px-4 border border-dashed border-gray-200 rounded-3xl bg-white">
+          <MessageSquare className="w-12 h-12 mx-auto text-gray-300 mb-4" />
+          <h3 className="text-xl font-serif font-bold text-primary mb-2">Belum ada postingan</h3>
+          <p className="text-gray-500 max-w-sm mx-auto mb-6">Jadilah yang pertama untuk berbagi pemikiranmu.</p>
+          <Button onClick={() => setIsOpen(true)} variant="outline" className="rounded-full border-gray-200">
+            Mulai diskusi
           </Button>
         </div>
       )}

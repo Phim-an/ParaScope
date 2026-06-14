@@ -10,9 +10,9 @@ import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 
 const PRESET_PROMPTS = [
-  "What triggered my strongest emotional reaction regarding them today, and why?",
-  "If they suddenly stopped posting forever, how would my life genuinely change?",
-  "What need in my real life does following them fulfill right now?"
+  "Mengapa saya menyukai figur ini?",
+  "Apa manfaat yang saya dapatkan dari mengikuti mereka?",
+  "Apakah hubungan ini memengaruhi aktivitas saya?"
 ];
 
 export default function Journal() {
@@ -37,10 +37,10 @@ export default function Journal() {
       onSuccess: () => {
         setContent("");
         queryClient.invalidateQueries({ queryKey: getListJournalEntriesQueryKey() });
-        toast({ title: "Journal entry saved." });
+        toast({ title: "Jurnal disimpan." });
       },
       onError: () => {
-        toast({ title: "Failed to save entry.", variant: "destructive" });
+        toast({ title: "Gagal menyimpan jurnal.", variant: "destructive" });
       }
     });
   };
@@ -49,33 +49,33 @@ export default function Journal() {
     deleteEntry.mutate({ id }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getListJournalEntriesQueryKey() });
-        toast({ title: "Entry deleted." });
+        toast({ title: "Jurnal dihapus." });
       }
     });
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-12">
+    <div className="max-w-4xl mx-auto space-y-12 font-sans">
       <div>
-        <h1 className="text-4xl font-serif font-bold tracking-tight mb-4">Self-Reflection Journal</h1>
+        <h1 className="text-4xl font-serif font-bold tracking-tight mb-4 text-primary">Jurnal Refleksi Diri</h1>
         <p className="text-lg text-muted-foreground">
-          Writing grounds us. Use these prompts to untangle your feelings and observe your thoughts objectively.
+          Gunakan pertanyaan ini untuk mengurai perasaanmu dan mengamati pikiranmu secara objektif.
         </p>
       </div>
 
-      <Card className="border-none shadow-md bg-card">
+      <Card className="border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.03)] bg-white rounded-3xl">
         <CardContent className="p-6 md:p-8 space-y-6">
           <div className="space-y-3">
-            <label className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Choose a prompt</label>
+            <label className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Pilih pertanyaan</label>
             <div className="flex flex-col gap-2">
               {PRESET_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   onClick={() => setSelectedPrompt(prompt)}
-                  className={`text-left p-4 rounded-xl border transition-all text-sm ${
+                  className={`text-left p-4 rounded-xl border transition-all text-sm font-sans ${
                     selectedPrompt === prompt
                       ? "border-primary bg-primary/5 text-primary font-medium shadow-sm"
-                      : "border-border/50 hover:bg-muted text-muted-foreground"
+                      : "border-gray-100 hover:bg-gray-50 text-gray-600"
                   }`}
                 >
                   {prompt}
@@ -85,12 +85,12 @@ export default function Journal() {
           </div>
 
           <div className="space-y-3">
-             <label className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Your reflection</label>
+             <label className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Refleksimu</label>
              <Textarea
                value={content}
                onChange={(e) => setContent(e.target.value)}
-               placeholder="Start writing here..."
-               className="min-h-[200px] resize-y text-base p-4 bg-background border-border/50 focus-visible:ring-primary/20 rounded-xl"
+               placeholder="Mulai menulis di sini..."
+               className="min-h-[200px] resize-y text-base p-4 bg-gray-50 border-gray-200 focus-visible:ring-primary/20 rounded-xl font-sans"
              />
           </div>
 
@@ -101,14 +101,14 @@ export default function Journal() {
               className="gap-2 px-8 rounded-full"
             >
               <PenTool className="w-4 h-4" />
-              {createEntry.isPending ? "Saving..." : "Save Entry"}
+              {createEntry.isPending ? "Memuat..." : "Simpan"}
             </Button>
           </div>
         </CardContent>
       </Card>
 
       <div className="space-y-6">
-        <h2 className="text-2xl font-serif font-bold">Past Reflections</h2>
+        <h2 className="text-2xl font-serif font-bold text-primary">Refleksi Sebelumnya</h2>
         
         {isLoading ? (
           <div className="space-y-4">
@@ -118,7 +118,7 @@ export default function Journal() {
         ) : entries && entries.length > 0 ? (
           <div className="space-y-6">
             {entries.map((entry) => (
-              <Card key={entry.id} className="border-none shadow-sm bg-card/50 overflow-hidden group">
+              <Card key={entry.id} className="border border-gray-100 shadow-sm bg-white rounded-2xl overflow-hidden group">
                 <CardContent className="p-6">
                   <div className="flex justify-between items-start gap-4 mb-4">
                     <div>
@@ -126,7 +126,7 @@ export default function Journal() {
                         <Calendar className="w-3.5 h-3.5" />
                         {format(new Date(entry.createdAt), "MMMM d, yyyy 'at' h:mm a")}
                       </div>
-                      <h3 className="font-serif font-bold text-lg text-foreground">{entry.question}</h3>
+                      <h3 className="font-serif font-bold text-lg text-primary">{entry.question}</h3>
                     </div>
                     <Button
                       variant="ghost"
@@ -138,7 +138,7 @@ export default function Journal() {
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>
-                  <div className="text-muted-foreground whitespace-pre-wrap leading-relaxed">
+                  <div className="text-gray-600 whitespace-pre-wrap leading-relaxed font-sans text-sm">
                     {entry.content}
                   </div>
                 </CardContent>
@@ -146,10 +146,10 @@ export default function Journal() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12 px-4 border border-dashed border-border/50 rounded-2xl bg-muted/20">
-            <PenTool className="w-8 h-8 mx-auto text-muted-foreground/50 mb-3" />
-            <p className="text-muted-foreground font-medium">Your journal is empty.</p>
-            <p className="text-sm text-muted-foreground mt-1">Start by responding to a prompt above.</p>
+          <div className="text-center py-12 px-4 border border-dashed border-gray-200 rounded-2xl bg-gray-50">
+            <PenTool className="w-8 h-8 mx-auto text-gray-300 mb-3" />
+            <p className="text-gray-500 font-medium">Jurnal kamu kosong.</p>
+            <p className="text-sm text-gray-400 mt-1">Mulai dengan menjawab pertanyaan di atas.</p>
           </div>
         )}
       </div>

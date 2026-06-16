@@ -7,33 +7,45 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle, ChevronDown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const QUESTIONS = [
-  // Affective
-  "Saya merasa sedih ketika figur yang saya sukai mendapat kritik.",
-  "Saya merasa bahagia ketika figur tersebut mencapai kesuksesan.",
-  "Saya merasa cemas jika figur yang saya ikuti hiatus atau tidak aktif.",
-  "Saya merasa terluka ketika ada yang menjelek-jelekkan figur tersebut.",
-  "Mood saya sering terpengaruh oleh kabar terbaru tentang figur yang saya ikuti.",
-  "Saya merasa kehilangan ketika figur tersebut jarang muncul di media sosial.",
-  // Cognitive
-  "Saya sering memikirkan kehidupan figur yang saya ikuti.",
-  "Saya ingin mengetahui aktivitas mereka setiap hari.",
-  "Saya merasa mengenal figur tersebut secara pribadi meskipun tidak pernah bertemu.",
-  "Saya sering membayangkan percakapan atau interaksi dengan figur tersebut.",
-  "Saya percaya bahwa figur tersebut akan memahami saya jika kami bertemu.",
-  "Pikiran tentang figur tersebut sering muncul di tengah aktivitas sehari-hari saya.",
-  // Behavioral
-  "Saya menghabiskan banyak waktu untuk mengikuti aktivitas mereka di media sosial.",
-  "Saya sering membeli produk karena direkomendasikan figur tersebut.",
-  "Saya pernah mengabaikan tanggung jawab karena menonton atau mengikuti konten mereka.",
-  "Saya aktif mendukung atau membela figur tersebut di media sosial.",
-  "Saya pernah mengorbankan waktu tidur atau belajar untuk mengikuti aktivitas mereka.",
-  "Saya mengikuti forum, grup, atau komunitas yang berhubungan dengan figur tersebut."
+  // Step 2 - Interest (0-6)
+  "Saya tertarik untuk melihat penampilan atau konten [IDOL]",
+  "Saya suka melihat penampilan yang dibawakan oleh [IDOL]",
+  "Saya tertarik pada [IDOL]",
+  "Saya peduli tentang apa yang terjadi pada [IDOL]",
+  "Saya harap [IDOL] mencapai impiannya",
+  "Saya akan mengikuti [IDOL] dengan akun lain jika ia membuat akun di situs media sosial",
+  "Saya suka melihat konten mengenai [IDOL] yang dibuat oleh pihak lain",
+  // Step 3 - Knowledge (7-11)
+  "Saat saya mendengar informasi mengenai [IDOL], saya akan mencari tahu lebih lanjut tentangnya",
+  "Saya mencari informasi untuk mengetahui [IDOL] lebih dalam",
+  "Mempelajari tentang [IDOL] penting bagi saya",
+  "Saya mengetahui data pribadi kehidupan [IDOL]",
+  "Jika saya melihat cerita tentang [IDOL], saya akan membacanya",
+  // Step 4 - Identification (12-17)
+  "Saya memiliki banyak kesamaan keyakinan dengan [IDOL]",
+  "Saya memiliki banyak opini yang sama dengan [IDOL]",
+  "Saya biasanya setuju dengan [IDOL]",
+  "Saya biasanya membuat keputusan yang sama seperti [IDOL]",
+  "Saya bisa memahami sikap [IDOL]",
+  "Saya menyukai cara [IDOL] menghadapi masalah",
+  // Step 5 - Interaction (18-21)
+  "[IDOL] membuat saya merasa seperti teman dekatnya",
+  "[IDOL] menemani saya saat melihat kontennya",
+  "Saya dapat membayangkan diri sebagai teman [IDOL]",
+  "[IDOL] memahami konten dan penampilan seperti apa yang saya ingin lihat"
+];
+
+const steps = [
+  { step: 1, label: 'Profil', stepLabel: 'Langkah 1 dari 5', progress: 5 },
+  { step: 2, label: 'Interest', stepLabel: 'Langkah 2 dari 5', progress: 20, questionRange: [0, 6], title: 'Bagian 1: Interest (Ketertarikan)', titleItalic: 'Interest' },
+  { step: 3, label: 'Knowledge', stepLabel: 'Langkah 3 dari 5', progress: 40, questionRange: [7, 11], title: 'Bagian 2: Knowledge (Pengetahuan)', titleItalic: 'Knowledge' },
+  { step: 4, label: 'Identification', stepLabel: 'Langkah 4 dari 5', progress: 60, questionRange: [12, 17], title: 'Bagian 3: Identification (Keterhubungan)', titleItalic: 'Identification' },
+  { step: 5, label: 'Interaction', stepLabel: 'Langkah 5 dari 5', progress: 100, questionRange: [18, 21], title: 'Bagian 4: Interaction (Keterlibatan)', titleItalic: 'Interaction' },
 ];
 
 export default function Assessment() {
@@ -41,72 +53,58 @@ export default function Assessment() {
   const { toast } = useToast();
   const createAssessment = useCreateAssessment();
 
-  const [step, setStep] = useState<number>(0);
+  const [step, setStep] = useState(1);
   const [figureName, setFigureName] = useState("");
-  const [figureType, setFigureType] = useState<AssessmentInputFigureType | "">("");
-  const [answers, setAnswers] = useState<number[]>(new Array(18).fill(0));
+  const [figureType, setFigureType] = useState("");
+  const [answers, setAnswers] = useState<number[]>(new Array(22).fill(0));
 
-  const handleAnswer = (index: number, value: number) => {
+  const handleAnswer = (questionIndex: number, value: number) => {
     const newAnswers = [...answers];
-    newAnswers[index] = value;
+    newAnswers[questionIndex] = value;
     setAnswers(newAnswers);
   };
 
-  const currentQuestions = () => {
-    if (step === 1) return QUESTIONS.slice(0, 6);
-    if (step === 2) return QUESTIONS.slice(6, 12);
-    if (step === 3) return QUESTIONS.slice(12, 18);
-    return [];
-  };
-
-  const getStepOffset = () => {
-    if (step === 1) return 0;
-    if (step === 2) return 6;
-    if (step === 3) return 12;
-    return 0;
-  };
+  const currentStepData = steps.find(s => s.step === step)!;
 
   const canProceed = () => {
-    if (step === 0) return figureName.trim() !== "" && figureType !== "";
-    const offset = getStepOffset();
-    const currentQ = currentQuestions();
-    for(let i = 0; i < currentQ.length; i++) {
-        if(answers[offset + i] === 0) return false;
+    if (step === 1) return figureName.trim() !== "" && figureType !== "";
+    const [start, end] = currentStepData.questionRange!;
+    for (let i = start; i <= end; i++) {
+      if (answers[i] === 0) return false;
     }
     return true;
   };
 
-  const handleSubmit = () => {
-    createAssessment.mutate({
-      data: {
-        figureName,
-        figureType: figureType as AssessmentInputFigureType,
-        answers
-      }
-    }, {
-      onSuccess: () => {
-        setLocation("/dashboard");
-      },
-      onError: () => {
-        toast({
-          title: "Kesalahan saat mengirim asesmen",
-          description: "Silakan coba lagi nanti.",
-          variant: "destructive"
-        });
-      }
-    });
+  const handleSubmit = async () => {
+    try {
+      await createAssessment.mutateAsync({
+        data: {
+          figureName,
+          figureType: figureType as AssessmentInputFigureType,
+          answers
+        }
+      });
+      setLocation("/dashboard");
+    } catch (error) {
+      toast({
+        title: "Kesalahan saat mengirim asesmen",
+        description: "Silakan coba lagi nanti.",
+        variant: "destructive"
+      });
+    }
   };
-
-  const totalSteps = 4;
-  const progress = ((step) / (totalSteps - 1)) * 100;
 
   return (
     <div className="max-w-3xl mx-auto py-8 font-sans">
-      <div className="mb-8">
-        <Progress value={progress} className="h-2" />
-        <div className="flex justify-between mt-2 text-sm text-muted-foreground font-medium">
-          <span>{step === 0 ? "Profil" : step === 1 ? "Afektif" : step === 2 ? "Kognitif" : "Perilaku"}</span>
-          <span>Langkah {step + 1} dari {totalSteps}</span>
+      <div className="mb-6">
+        <div className="w-full h-2 bg-gray-200 rounded-full">
+          <div className="h-2 bg-[#004a77] rounded-full transition-all duration-300" style={{ width: `${currentStepData.progress}%` }} />
+        </div>
+        <div className="flex justify-between mt-2">
+          <span className={`text-xs text-gray-500 font-sans ${step > 1 ? "italic" : ""}`}>
+            {currentStepData.label}
+          </span>
+          <span className="text-xs text-gray-500 font-sans">{currentStepData.stepLabel}</span>
         </div>
       </div>
 
@@ -118,84 +116,90 @@ export default function Assessment() {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.3 }}
         >
-          {step === 0 && (
-            <Card className="border-none shadow-md bg-white">
-              <CardContent className="pt-8">
-                <h2 className="text-2xl font-serif font-bold mb-2 text-primary">Siapa yang akan kita refleksikan hari ini?</h2>
-                <p className="text-muted-foreground mb-8">
-                  Masukkan nama figur yang paling sering kamu ikuti. Kami akan menggunakan ini sebagai konteks untuk asesmen.
-                </p>
+          {step === 1 ? (
+            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8">
+              <h2 className="text-2xl md:text-3xl font-serif font-bold mb-2 text-[#004a77]">Siapa yang akan kita refleksikan hari ini?</h2>
+              <p className="text-gray-500 mb-8 font-sans">
+                Masukkan nama figur yang paling sering kamu ikuti. Kami akan menggunakan ini sebagai konteks untuk asesmen.
+              </p>
 
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="figureName">Nama Figur</Label>
-                    <Input
-                      id="figureName"
-                      placeholder="cth. BTS, Taylor Swift, IShowSpeed"
-                      value={figureName}
-                      onChange={(e) => setFigureName(e.target.value)}
-                      className="h-12 bg-gray-50 border-gray-200"
-                    />
-                  </div>
+              <div className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="figureName" className="font-sans font-semibold text-sm text-gray-700">Nama Figur</Label>
+                  <Input
+                    id="figureName"
+                    placeholder="cth. EXO, Taylor Swift, IShowSpeed"
+                    value={figureName}
+                    onChange={(e) => setFigureName(e.target.value)}
+                    className={`h-12 rounded-xl transition-colors ${figureName ? 'bg-blue-50 border-transparent' : 'border-gray-200'}`}
+                  />
+                </div>
 
-                  <div className="space-y-2">
-                    <Label>Jenis Figur</Label>
-                    <Select value={figureType} onValueChange={(val: any) => setFigureType(val)}>
-                      <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
-                        <SelectValue placeholder="Pilih kategori" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="kpop_idol">Idol K-Pop</SelectItem>
-                        <SelectItem value="influencer">Influencer</SelectItem>
-                        <SelectItem value="streamer">Streamer</SelectItem>
-                        <SelectItem value="celebrity">Selebriti</SelectItem>
-                        <SelectItem value="content_creator">Content Creator</SelectItem>
-                        <SelectItem value="other">Lainnya</SelectItem>
-                      </SelectContent>
-                    </Select>
+                <div className="space-y-2">
+                  <Label className="font-sans font-semibold text-sm text-gray-700">Jenis Figur</Label>
+                  <div className="relative">
+                    <select
+                      value={figureType}
+                      onChange={(e) => setFigureType(e.target.value)}
+                      className={`w-full h-12 pl-4 pr-10 rounded-xl appearance-none outline-none transition-colors ${figureType ? 'bg-blue-50 border-transparent text-foreground' : 'border border-gray-200 bg-transparent text-gray-500'}`}
+                    >
+                      <option value="" disabled>Pilih kategori</option>
+                      <option value="kpop_idol">Idol K-Pop</option>
+                      <option value="influencer">Influencer</option>
+                      <option value="streamer">Streamer</option>
+                      <option value="celebrity">Selebriti</option>
+                      <option value="content_creator">Content Creator</option>
+                      <option value="other">Lainnya</option>
+                    </select>
+                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {step > 0 && (
-            <div className="space-y-8">
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-6">
               <div className="mb-6">
-                <h2 className="text-2xl font-serif font-bold mb-2 text-primary">
-                  {step === 1 ? "Bagian 1: Koneksi Emosional" : step === 2 ? "Bagian 2: Keterlibatan Mental" : "Bagian 3: Dampak Perilaku"}
+                <h2 className="text-2xl md:text-3xl font-serif font-bold mb-2 text-[#004a77]">
+                  Bagian {step - 1}: <em className="italic">{currentStepData.titleItalic}</em> {currentStepData.title?.replace(`Bagian ${step - 1}: ${currentStepData.titleItalic}`, '')}
                 </h2>
-                <p className="text-muted-foreground">Baca setiap pernyataan dan pilih seberapa setuju kamu dengan skala 1 (Sangat Tidak Setuju) hingga 5 (Sangat Setuju).</p>
+                <p className="text-gray-500 font-sans text-sm mb-2">
+                  Bacalah setiap pernyataan di bawah ini dengan seksama, kemudian pilih salah satu dari keempat pilihan jawaban yang paling menggambarkan atau mendekati kepribadian Anda dengan skala 1 (Sangat Tidak Sesuai) hingga 4 (Sangat Sesuai).
+                </p>
+                {step === 2 && (
+                  <p className="text-gray-500 font-sans text-sm italic">
+                    Catatan: <strong className="font-bold">{(figureName || '[IDOL]')}</strong> dalam pernyataan bermakna idola atau bias Anda.
+                  </p>
+                )}
               </div>
 
-              {currentQuestions().map((q, idx) => {
-                const globalIndex = getStepOffset() + idx;
+              {QUESTIONS.slice(currentStepData.questionRange![0], currentStepData.questionRange![1] + 1).map((q, idx) => {
+                const globalIndex = currentStepData.questionRange![0] + idx;
+                const formattedQuestion = q.replace(/\[IDOL\]/g, `<strong class="font-bold">${figureName || '[IDOL]'}</strong>`);
+                
                 return (
-                  <Card key={globalIndex} className="border border-gray-100 shadow-sm bg-white overflow-hidden">
-                    <CardContent className="pt-6">
-                      <p className="font-medium text-foreground mb-6 text-lg">{globalIndex + 1}. {q}</p>
-                      
-                      <div className="grid grid-cols-5 gap-2 md:gap-4">
-                        {[1, 2, 3, 4, 5].map((val) => (
-                          <button
-                            key={val}
-                            onClick={() => handleAnswer(globalIndex, val)}
-                            className={`flex flex-col items-center justify-center p-3 rounded-2xl border-2 transition-all ${
-                              answers[globalIndex] === val 
-                              ? "border-primary bg-primary/10 text-primary scale-105" 
-                              : "border-gray-100 bg-gray-50 hover:border-primary/30 hover:bg-primary/5 text-muted-foreground"
-                            }`}
-                          >
-                            <span className="text-xl font-bold mb-1">{val}</span>
-                          </button>
-                        ))}
-                      </div>
-                      <div className="flex justify-between mt-3 text-xs text-muted-foreground px-2">
-                        <span>Sangat Tidak Setuju</span>
-                        <span>Sangat Setuju</span>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <div key={globalIndex} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-4">
+                    <p className="font-sans font-medium text-gray-800 mb-4" dangerouslySetInnerHTML={{ __html: `${globalIndex + 1}. ${formattedQuestion}` }} />
+                    
+                    <div className="flex gap-2 mb-2">
+                      {[1, 2, 3, 4].map(val => (
+                        <button
+                          key={val}
+                          onClick={() => handleAnswer(globalIndex, val)}
+                          className={`flex-1 py-3 rounded-lg border text-sm font-medium transition-colors ${
+                            answers[globalIndex] === val 
+                              ? 'bg-[#004a77] text-white border-[#004a77]' 
+                              : 'bg-white text-gray-700 border-gray-200 hover:border-[#004a77]/50'
+                          }`}
+                        >
+                          {val}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-xs text-gray-400">Sangat Tidak Sesuai</span>
+                      <span className="text-xs text-gray-400">Sangat Sesuai</span>
+                    </div>
+                  </div>
                 );
               })}
             </div>
@@ -204,20 +208,24 @@ export default function Assessment() {
       </AnimatePresence>
 
       <div className="mt-8 flex justify-between items-center font-sans">
-        <Button
-          variant="outline"
-          onClick={() => setStep(step - 1)}
-          disabled={step === 0 || createAssessment.isPending}
-          className="gap-2 rounded-full border-gray-200"
-        >
-          <ArrowLeft className="w-4 h-4" /> Sebelumnya
-        </Button>
+        {step > 1 ? (
+          <Button
+            variant="outline"
+            onClick={() => setStep(step - 1)}
+            disabled={createAssessment.isPending}
+            className="rounded-full border border-gray-200 bg-white text-gray-500 gap-2 h-12 px-6 hover:bg-gray-50"
+          >
+            <ArrowLeft className="w-4 h-4" /> Sebelumnya
+          </Button>
+        ) : (
+          <div /> // Placeholder to keep right button on the right
+        )}
 
-        {step < totalSteps - 1 ? (
+        {step < 5 ? (
           <Button
             onClick={() => setStep(step + 1)}
             disabled={!canProceed()}
-            className="gap-2 px-8 rounded-full"
+            className={`rounded-full gap-2 h-12 px-8 text-white ${canProceed() ? 'bg-[#004a77] hover:bg-[#004a77]/90' : 'bg-blue-300'}`}
           >
             Lanjut <ArrowRight className="w-4 h-4" />
           </Button>
@@ -225,9 +233,9 @@ export default function Assessment() {
           <Button
             onClick={handleSubmit}
             disabled={!canProceed() || createAssessment.isPending}
-            className="gap-2 px-8 rounded-full"
+            className={`rounded-full gap-2 h-12 px-8 text-white ${canProceed() ? 'bg-[#004a77] hover:bg-[#004a77]/90' : 'bg-blue-300'}`}
           >
-            {createAssessment.isPending ? "Memuat..." : "Kirim Asesmen"} <CheckCircle2 className="w-4 h-4" />
+            {createAssessment.isPending ? "Memuat..." : "Kirim Asesmen"} <CheckCircle className="w-4 h-4" />
           </Button>
         )}
       </div>

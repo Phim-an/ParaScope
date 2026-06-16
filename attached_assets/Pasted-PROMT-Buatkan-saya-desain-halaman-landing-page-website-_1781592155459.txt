@@ -1,0 +1,259 @@
+PROMT
+"Buatkan saya desain halaman landing page website berbahasa Indonesia yang minimalis, modern, dan bersih dengan struktur dan detail desain berikut:
+1. Pengaturan Global & Gaya Visual:
+•	Gunakan latar belakang berwarna putih #FDFCF8
+•	Gunakan perpaduan font: font Playfair Display dan elegan untuk semua judul (headline), serta font Poppins yang rapi untuk menu, teks tombol, dan paragraf deskripsi.
+•	Gunakan palet warna gelap (abu-abu tua hampir hitam) untuk teks utama, dan berbagai nuansa warna #004a77 (biru tua) sebagai warna aksen.
+2. Bagian Header (Navigasi Atas):
+•	Di sudut kiri atas, buatkan logo (buat persis seperti di gambar tanpa latar belakang) dengan ikon elemen utama berupa kaca pembesar, di dalam kaca pembesar terdapat simbol hati dan siluet manusia, elemen titik dan garis yang saling terhubung di dalam lingkaran biru muda, diikuti dengan teks nama merek 'ParaScope’ yang disusun satu baris menggunakan font Playfair Display dan warna #004a77 (biru tua) dengan gradasi.
+•	Di sisi kanan header, sejajarkan secara horizontal menu navigasi berikut: 'Tentang Kami', 'Asesmen', 'Dasbor', 'Pelajari', 'Jurnal', 'Tantangan', dan 'Komunitas'. Buat seluruh header Semi-Bold.
+3. Bagian Hero (Tampilan Utama):
+•	Di tengah atas area ini, tambahkan label berbentuk oval (seperti pil) dengan latar biru sangat pudar, berisi ikon otak kecil dan teks #004a77 (biru tua) berbunyi: 'Kenali Hubungan Digitalmu'.
+•	Tepat di bawah label, buat headline besar rata tengah: ‘Jelajahi rasa kagum dan kedekatanmu dengan lebih sadar, tanpa menghakimi’. Buat kata Sadar bercetak miring (italic) dan berwarna #004a77 (biru tua).
+•	Di bawah headline, tambahkan sub-headline rata tengah dengan teks: 'Teman yang siap membantu kamu memahami hubungan parasosial dengan idola, kreator, atau influencer favoritmu. Cari tahu seberapa dekat keterikatanmu, refleksikan kebiasaanmu, dan bangun hubungan yang lebih sehat dengan dunia digital’.
+•	Di bawah sub-headline, berikan dua tombol. Tombol pertama (kiri) berbentuk oval (seperti pil) berwarna latar #004a77 (biru tua) dengan teks putih 'Mulai Asesmen' diikuti ikon panah kanan. Tombol kedua (kanan) berbentuk oval (seperti pil) berwarna putih dengan garis tepi tipis dan teks hitam 'Pelajari Lebih Lanjut' yang ketika di klik akan langsung mengarah ke halaman Tentang Kami. 
+
+4. Bagian Fitur (Tiga Kartu):
+•	Di bawah hero section, buat area dengan tiga kartu persegi panjang bersudut melengkung yang sejajar secara horizontal, berlatar putih, dan memiliki efek bayangan (drop shadow) sangat halus.
+•	Kartu 1 (Kiri): Beri ikon kompas di dalam kotak biru muda bersudut melengkung. Tambahkan watermark grafis ikon kompas samar-samar di latar belakang kartu. Beri judul Playfair Display 'Penemuan Diri' dan teks deskripsi Poppins: 'Ikuti asesmen untuk mengetahui seberapa besar keterikatanmu dengan idola atau kreator favorit. Hasilnya akan membantu kamu memahami berbagai aspek hubungan parasosialmu, mulai dari dimensi interest, knowledge, identification, dan interaction.'. Buat ke empat dimensi bercetak miring (italic)
+•	Kartu 2 (Tengah): Beri ikon hati di dalam kotak hijau muda bersudut melengkung. Tambahkan watermark ikon hati samar di latar belakang. Beri judul Playfair Display 'Refleksi Diri' dan teks deskripsi: 'Gunakan panduan refleksi dan challenge 7 hari untuk membantu menjaga hubungan yang lebih sehat dengan idola favoritmu, tanpa kehilangan kesenangan menjadi seorang penggemar.'.
+•	Kartu 3 (Kanan): Beri ikon sekelompok orang (grup) di dalam kotak abu-abu muda bersudut melengkung. Tambahkan watermark ikon grup samar di latar belakang. Beri judul Playfair Display 'Komunitas' dan teks deskripsi: 'Bagikan pengalamanmu secara anonim dengan sesama penggemar yang memiliki pengalaman serupa denganmu'.
+5. Bagian Footer:
+•	Tutup halaman dengan area footer minimalis yang dipisahkan oleh garis horizontal tipis di bagian atasnya.
+•	Di sisi kiri, letakkan logo ParaScope, beserta teks 'ParaScope’ warna abu-abu sedang dan ukuran kecil.
+•	Di sisi kanan, letakkan teks slogan: 'Jelajahi koneksi digital Anda dengan rasa ingin tahu.'."
+ 
+ 
+Buatkan desain halaman 'Tentang Kami' untuk website berbahasa Indonesia yang minimalis, modern, dan bersih. Tetap gunakan Pengaturan Global, Header, dan Footer yang sama persis seperti instruksi sebelumnya (latar belakang #FDFCF8, font Playfair Display untuk judul, font Poppins untuk teks, warna teks abu-abu tua, aksen #004a77, serta logo ParaScope).
+Khusus untuk Header di halaman ini: Buat teks menu navigasi 'Tentang Kami' menjadi aktif (bercetak tebal/bold dan berwarna biru tua #004a77) untuk menandakan pengguna sedang berada di halaman tersebut.
+Untuk bagian isi halamannya (body content), susun dengan struktur vertikal (dari atas ke bawah) seperti berikut:
+1. Bagian Pertama (Pengenalan Hubungan Parasosial):
+•	Buat area konten di tengah halaman (dengan max-width agar tidak terlalu lebar ke pinggir layar).
+•	Gunakan font Playfair Display warna #004a77 (biru tua) untuk headline rata kiri berbunyi: 'Memahami Hubungan Parasosial'.
+•	Di bawahnya, tambahkan teks paragraf rata kiri menggunakan font Poppins: 'Hubungan parasosial adalah hubungan satu arah ketika seseorang merasa dekat dengan idola, kreator, atau figur publik tertentu, meskipun mereka sebenarnya tidak mengenal kita secara pribadi. Hubungan ini bisa membuat kita menghabiskan waktu, perhatian, dan perasaan untuk mengikuti mereka.'
+•	Di bawah teks tersebut, buat sebuah kartu (box) bersudut melengkung dengan latar belakang putih dan efek bayangan (drop shadow) serta garis tepi abu-abu yang sangat halus.
+•	Di dalam kartu tersebut, beri judul dengan font Playfair Display warna #004a77: 'Mengapa Hal Ini Penting Saat Ini?'
+•	Di bawah judul kartu, tambahkan teks deskripsi dengan font Poppins: 'Di era media sosial, kita bisa melihat kehidupan idola atau kreator favorit hampir setiap hari melalui unggahan, siaran langsung, atau konten di balik layar. Hal ini membuat mereka terasa lebih dekat, seolah-olah seperti teman sendiri. Kita jadi tahu keseharian mereka, kebiasaan mereka, bahkan ikut merasakan saat mereka senang atau sedih. Karena itu, wajar jika kita merasa memiliki kedekatan dengan mereka.'
+2. Bagian Kedua (Tiga Dimensi):
+•	Beri jarak (margin) yang cukup dari bagian pertama.
+•	Buat headline rata kiri dengan font Playfair Display warna #004a77 berbunyi: 'Empat Dimensi'.
+•	Di bawahnya, tambahkan teks pengantar dengan font Poppins: 'Untuk memahami seberapa besar keterikatan parasosial seseorang, kami melihat empat aspek yang sering muncul dalam hubungan dengan idola, kreator, atau figur favorit:'.
+•	Di bawah teks pengantar, buat empat kartu horizontal yang ditumpuk secara vertikal (berbaris ke bawah). Setiap kartu memiliki sudut melengkung dan tanpa garis tepi (hanya warna latar yang sangat lembut):
+1)	Kartu 1 (Atas): Gunakan latar belakang biru pastel sangat pudar. Beri judul teks Playfair Display warna biru tua (#004a77): 'Interest (Ketertarikan)'. Buat kata Interest bercetak miring (italic).  Teks di bawahnya dengan Poppins: 'Dimensi ini menggambarkan seberapa besar ketertarikanmu terhadap idola atau kreator favorit, termasuk ketertarikan pada konten, karya, dan berbagai hal yang mereka lakukan.'
+2)	Kartu 2 (Dua dari atas): Gunakan latar belakang krem/oranye pastel sangat pudar. Beri judul teks Playfair Display warna cokelat/krem tua: 'Knowledge (Pengetahuan)'. Buat kata Knowledge bercetak miring (italic). Teks di bawahnya dengan Poppins: 'Dimensi ini menunjukkan seberapa besar keinginanmu untuk mengetahui berbagai hal tentang idola favorit, mulai dari aktivitas sehari-hari, minat, hingga informasi terbaru mengenai mereka.'
+3)	Kartu 3 (Tiga dari atas): Gunakan latar belakang ungu pastel sangat pudar. Beri judul teks Playfair Display warna ungu tua: 'Identification (Keterhubungan)'. Buat kata Identification bercetak miring (italic).  Teks di bawahnya dengan Poppins: 'Dimensi ini menunjukkan seberapa jauh kamu merasa memiliki kesamaan atau merasa lebih terhubung secara pribadi dengan idola favoritmu, baik dari cara berpikir, kepribadian, maupun pengalaman tertentu.'
+4)	Kartu 4 (Bawah): Gunakan latar belakang hijau pastel sangat pudar. Beri judul teks Playfair Display warna hijau tua: 'Interaction (Keterlibatan)'. Buat kata Interaction bercetak miring (italic).  Teks di bawahnya dengan Poppins: 'Dimensi ini menggambarkan seberapa kuat perasaan kedekatan sosial yang kamu rasakan, misalnya ketika idola favorit terasa seperti teman atau seseorang yang dekat denganmu.'
+
+3. Bagian Ketiga (Kesimpulan & Solusi):
+•	Beri jarak (margin) dari bagian Empat Dimensi.
+•	Buat headline rata kiri dengan font Playfair Display warna #004a77 berbunyi: 'Apakah hubungan seperti ini selalu buruk?'.
+•	Di bawahnya, buat dua paragraf teks rata kiri menggunakan font Poppins.
+•	Paragraf 1: 'Tidak.' Menyukai idola atau kreator favorit dan merasa dekat dengan mereka adalah hal yang wajar. Hubungan parasosial bisa memberikan rasa nyaman, inspirasi, kebahagiaan, bahkan membuatmu merasa menjadi bagian dari sebuah komunitas. Namun, hubungan ini bisa menjadi masalah jika mulai membuatmu terlalu bergantung, mengabaikan hubungan di dunia nyata, melupakan tanggung jawab, atau memengaruhi kondisi emosimu (pastikan kata 'tidak' dicetak tebal)
+•	Paragraf 2: 'ParaScope hadir untuk membantumu memahami seberapa besar keterikatanmu dengan idola atau figur favorit. Dengan mengenali posisimu, kamu tetap bisa menikmati dunia fandom dengan lebih sadar dan sehat, tanpa kehilangan dirimu sendiri di tengah prosesnya.'
+Pastikan keseluruhan tata letaknya rapi, memiliki ruang kosong (white space) yang elegan antar elemen, dan sangat mudah dibaca.
+
+4. Tambahan Prompt untuk Bagian Tim:
+Tambahkan bagian 'Tim Kami' di bawah bagian kesimpulan, dengan struktur berikut:
+•	Header Bagian: Buat headline rata tengah dengan font Playfair Display warna #004a77 berbunyi: 'Tim di Balik ParaScope'.
+•	Grid Profil: Buat area grid (tampilan kisi) untuk menampilkan lima kartu profil anggota tim.
+•	Desain Kartu Anggota: Setiap kartu berbentuk persegi panjang dengan sudut melengkung, latar belakang putih, dan bayangan (drop shadow) halus. Di dalam setiap kartu:
+o	Sediakan ruang untuk foto anggota (berbentuk lingkaran).
+o	Tulis nama anggota dengan font Poppins bold ukuran sedang.
+o	Tulis jabatan/peran dengan font Poppins ukuran kecil berwarna abu-abu.
+•	Data Anggota: Masukkan data tim berikut secara berurutan:
+1.	Anisa Arnindah Jamal — Peran: Founder
+2.	Alifah Nurzalsabilah — Peran: UI/UX Engineer
+3.	Wa Ode Ida Triana — Peran: UI/UX Designer
+4.	Serly Dwi Lestari — Peran: UI/UX Designer
+5.	Nur Izah Wahid — Peran: UI/UX Designer
+Pastikan kartu-kartu anggota tim tersusun secara simetris, rapi, dan memberikan kesan kolaboratif yang profesional.
+
+Buatkan desain halaman 'Asesmen' untuk website berbahasa Indonesia yang minimalis, modern, dan bersih. Tetap gunakan Pengaturan Global, Header, dan Footer yang sama persis seperti instruksi sebelumnya (latar belakang #FDFCF8, font Playfair Display untuk judul, font Poppins untuk teks, warna teks abu-abu tua, aksen #004a77, serta logo ParaScope).
+Khusus untuk Header di halaman ini: Buat teks menu navigasi 'Asesmen' menjadi aktif (bercetak tebal/bold dan berwarna biru tua #004a77) untuk menandakan pengguna sedang berada di halaman tersebut.
+Untuk bagian isi halamannya (body content), susun di bagian tengah halaman dengan lebar maksimal (max-width) agar form tidak terlalu melebar ke samping. Buat struktur vertikal (dari atas ke bawah) seperti berikut:
+1. Bagian Progress Bar (Indikator Langkah):
+•	Di bagian atas area konten, buat sebuah garis horizontal tebal (progress bar) dengan warna latar abu-abu muda, dan sedikit bagian di sebelah kiri berwarna biru tua (#004a77) untuk menandakan progres aktif.
+•	Tepat di bawah garis progres tersebut, buat dua teks yang sejajar secara horizontal (kiri dan kanan) menggunakan font Poppins ukuran kecil dan warna abu-abu sedang.
+•	Di sisi kiri tuliskan teks: 'Profil'.
+•	Di sisi kanan tuliskan teks: 'Langkah 1 dari 5'.
+2. Bagian Kartu Form Utama:
+•	Di bawah teks indikator langkah, beri jarak (margin) secukupnya, lalu buat sebuah kartu (box) bersudut melengkung dengan latar belakang putih bersih dan efek bayangan (drop shadow) garis tepi abu-abu yang sangat halus.
+•	Di dalam kartu tersebut, berikan padding/ruang kosong yang lega di bagian dalam.
+•	Judul Form: Tambahkan judul rata kiri menggunakan font Playfair Display warna #004a77 (biru tua) berbunyi: 'Siapa yang akan kita refleksikan hari ini?'.
+•	Deskripsi Form: Di bawah judul, tambahkan teks deskripsi rata kiri dengan font Poppins warna abu-abu sedang: 'Masukkan nama figur yang paling sering kamu ikuti. Kami akan menggunakan ini sebagai konteks untuk asesmen.'.
+•	Input 1 (Nama Figur): Di bawah deskripsi, buat label teks berbunyi 'Nama Figur' (Poppins, semi-bold, ukuran kecil). Di bawah label, buat kotak isian (input text field) bersudut melengkung dengan garis tepi abu-abu sangat tipis. Beri teks placeholder di dalam kotak berwarna abu-abu terang: 'cth. EXO, Taylor Swift, IShowSpeed'. Setelah kotak isian terisi, buat kotak isian (input text field) bersudut melengkung memiliki latar belakang warna biru sangat pudar (tanpa garis tepi yang tegas)
+•	Input 2 (Jenis Figur): Di bawah kotak isian pertama, buat label teks berbunyi 'Jenis Figur' (Poppins, semi-bold, ukuran kecil). Di bawah label, buat kotak dropdown bersudut melengkung dengan garis tepi abu-abu tipis. Beri teks placeholder: 'Pilih kategori', dan letakkan ikon panah ke bawah (chevron down) di ujung kanan dalam kotak dropdown tersebut.
+•	Isi Menu Dropdown: Ketika dropdown tersebut sedang diklik/terbuka, tampilan menu yang terbuka harus memiliki latar belakang putih bersih, bersudut melengkung, memiliki efek bayangan (drop shadow) halus, dan berisi daftar pilihan berikut yang tersusun rapi ke bawah menggunakan font Poppins:
+1)	Idol K-Pop
+2)	Influencer
+3)	Streamer
+4)	Selebriti
+5)	Content Creator
+6)	Lainnya
+3. Bagian Navigasi Bawah (Tombol):
+•	Di luar dan tepat di bawah kartu form utama, buat area untuk dua tombol navigasi yang sejajar secara horizontal (kiri dan kanan).
+•	Tombol Kiri: Tombol berbentuk oval (pil) dengan latar belakang transparan/putih dan garis tepi abu-abu tipis. Di dalamnya terdapat ikon panah ke kiri diikuti teks font Poppins berwarna abu-abu sedang: 'Sebelumnya'.
+•	Tombol Kanan: Tombol berbentuk oval (pil) dengan latar belakang warna biru pastel/biru pudar agak keabu-abuan (bukan biru tua solid, untuk menandakan tombol belum bisa diklik penuh/sedang dalam tahap pengisian). Tombol berbentuk oval (pil) dengan latar belakang warna biru tua (#004a77). Di dalamnya terdapat teks font Poppins berwarna putih berbunyi: 'Lanjut' diikuti ikon panah ke kanan."
+•	Tombol Kanan (Aktif): Tombol berbentuk oval (pil) dengan latar belakang warna biru tua solid (#004a77) (menandakan tombol sudah bisa diklik karena form telah terisi). Di dalamnya terdapat teks font Poppins berwarna putih berbunyi: 'Lanjut' yang diikuti ikon panah ke kanan berwarna putih.
+
+
+ 
+
+Melanjutkan Asesmen pada Langkah 2
+
+1. Bagian Progress Bar (Indikator Langkah):
+•	Di bagian atas area konten, buat sebuah garis horizontal tebal (progress bar) dengan warna latar abu-abu muda. Isi sekitar 20% dari garis tersebut di sebelah kiri dengan warna biru tua (#004a77) untuk menandakan progres yang sedang berjalan.
+•	Tepat di bawah garis progres tersebut, buat dua teks yang sejajar secara horizontal (kiri dan kanan) menggunakan font Poppins ukuran kecil dan warna abu-abu sedang.
+•	Di sisi kiri tuliskan teks kategori dimensi pertama: 'Interest'. Buat kata Interest bercetak miring (italic).
+•	Di sisi kanan tuliskan teks: 'Langkah 2 dari 5'.
+2. Bagian Judul dan Instruksi Asesmen:
+•	Di bawah teks indikator langkah, beri jarak (margin) secukupnya.
+•	Judul Bagian: Tambahkan judul rata kiri menggunakan font Playfair Display warna #004a77 (biru tua) berbunyi: 'Bagian 1: Interest (Ketertarikan)'. Buat kata Interest bercetak miring (italic).
+•	Deskripsi Instruksi: Di bawah judul, tambahkan teks deskripsi rata kiri dengan font Poppins warna abu-abu sedang: 'Bacalah setiap pernyataan di bawah ini dengan seksama, kemudian pilih salah satu dari keempat pilihan jawaban yang paling menggambarkan atau mendekati kepribadian Anda dengan skala 1 (Sangat Tidak Sesuai) hingga 4 (Sangat Sesuai).'. 
+Lalu tambahkan lagi di bawahnya ‘Catatan: [IDOL] dalam pernyataan bermakna idola atau bias Anda.’. Buat kata [IDOL] menjadi bold
+3. Bagian Kartu Pertanyaan (Kuesioner):
+Buat tujuh kartu pertanyaan yang disusun vertikal ke bawah. Setiap kartu (box) berbentuk persegi panjang bersudut melengkung dengan latar belakang putih bersih dan efek bayangan (drop shadow) garis tepi abu-abu yang sangat halus. Di dalam setiap kartu, susun elemen berikut:
+•	Teks Pernyataan: Di bagian atas dalam kartu, gunakan font Poppins semi-bold, warna hitam/abu-abu tua, rata kiri.
+•	Tombol Skala: Di bawah teks pernyataan, buat baris horizontal yang berisi 4 kotak tombol berbentuk persegi panjang dengan sudut melengkung. Latar belakang kotak berwarna putih/abu-abu sangat terang dengan garis tepi tipis. Di dalam masing-masing kotak persegi panjang terdapat angka yang berada di tengah: '1', '2', '3', '4'. Sesuaikan bentuk kotak persegi panjang agar sama besar dan memenuhi margin kartu dengan max-width.
+•	Label Skala: Di bawah baris tombol, letakkan dua teks label berukuran kecil (font Poppins, warna abu-abu terang). Di ujung paling kiri di bawah angka 1, tuliskan 'Sangat Tidak Sesuai'. Di ujung paling kanan di bawah angka 4, tuliskan 'Sangat Sesuai'. 
+Isi teks pernyataan untuk masing-masing kartu secara berurutan sebagai berikut:
+1)	Kartu 1: '1. Saya tertarik untuk melihat penampilan atau konten [IDOL]'. 
+2)	Kartu 2: '2. Saya suka melihat penampilan yang dibawakan oleh [IDOL]'. 
+3)	Kartu 3: '3. Saya tertarik pada [IDOL]'. 
+4)	Kartu 4: '4. Saya peduli tentang apa yang terjadi pada [IDOL]'. 
+5)	Kartu 5: ‘5. Saya harap [IDOL] mencapai impiannya’.
+6)	Kartu 6: ‘6. Saya akan mengikuti [IDOL] dengan akun lain jika ia membuat akun di situs media sosial’.
+7)	Kartu 7: ‘7. Saya suka melihat konten mengenai [IDOL] yang dibuat oleh pihak lain’.
+4. Bagian Navigasi Bawah (Tombol):
+•	Di luar dan tepat di bawah kartu pertanyaan terakhir, buat area untuk dua tombol navigasi yang sejajar secara horizontal (kiri dan kanan).
+•	Tombol Kiri: Tombol berbentuk oval (pil) dengan latar belakang transparan/putih dan garis tepi abu-abu tipis. Di dalamnya terdapat ikon panah ke kiri diikuti teks font Poppins berwarna abu-abu sedang: 'Sebelumnya'.
+•	Tombol Kanan: Tombol berbentuk oval (pil) dengan latar belakang warna biru pastel/biru pudar agak keabu-abuan (bukan biru tua solid, untuk menandakan tombol belum bisa diklik penuh/sedang dalam tahap pengisian). Tombol berbentuk oval (pil) dengan latar belakang warna biru tua (#004a77). Di dalamnya terdapat teks font Poppins berwarna putih berbunyi: 'Lanjut' diikuti ikon panah ke kanan."
+•	Tombol Kanan (Aktif): Tombol berbentuk oval (pil) dengan latar belakang warna biru tua solid (#004a77) (menandakan tombol sudah bisa diklik karena form telah terisi). Di dalamnya terdapat teks font Poppins berwarna putih berbunyi: 'Lanjut' yang diikuti ikon panah ke kanan berwarna putih.
+
+ 
+Melanjutkan Asesmen pada Langkah 3
+
+1. Bagian Progress Bar (Indikator Langkah):
+•	Di bagian atas area konten, buat sebuah garis horizontal tebal (progress bar) dengan warna latar abu-abu muda. Isi sekitar 40% dari garis tersebut di sebelah kiri dengan warna biru tua (#004a77) untuk menandakan progres yang sedang berjalan.
+•	Tepat di bawah garis progres tersebut, buat dua teks yang sejajar secara horizontal (kiri dan kanan) menggunakan font Poppins ukuran kecil dan warna abu-abu sedang.
+•	Di sisi kiri tuliskan teks kategori dimensi kedua: 'Knowledge'. Buat kata Knowledge bercetak miring (italic).
+•	Di sisi kanan tuliskan teks: 'Langkah 3 dari 5'.
+2. Bagian Judul dan Instruksi Asesmen:
+•	Di bawah teks indikator langkah, beri jarak (margin) secukupnya.
+•	Judul Bagian: Tambahkan judul rata kiri menggunakan font Playfair Display warna #004a77 (biru tua) berbunyi: 'Bagian 2: Knowledge (Pengetahuan)'. Buat kata Knowledge bercetak miring (italic).
+•	Deskripsi Instruksi: Di bawah judul, tambahkan teks deskripsi rata kiri dengan font Poppins warna abu-abu sedang: 'Bacalah setiap pernyataan di bawah ini dengan seksama, kemudian pilih salah satu dari keempat pilihan jawaban yang paling menggambarkan atau mendekati kepribadian Anda dengan skala 1 (Sangat Tidak Sesuai) hingga 4 (Sangat Sesuai).'. 
+3. Bagian Kartu Pertanyaan (Kuesioner):
+Buat lima kartu pertanyaan yang disusun vertikal ke bawah. Setiap kartu (box) berbentuk persegi panjang bersudut melengkung dengan latar belakang putih bersih dan efek bayangan (drop shadow) garis tepi abu-abu yang sangat halus. Di dalam setiap kartu, susun elemen berikut:
+•	Teks Pernyataan: Di bagian atas dalam kartu, gunakan font Poppins semi-bold, warna hitam/abu-abu tua, rata kiri.
+•	Tombol Skala: Di bawah teks pernyataan, buat baris horizontal yang berisi 4 kotak tombol berbentuk persegi panjang dengan sudut melengkung. Latar belakang kotak berwarna putih/abu-abu sangat terang dengan garis tepi tipis. Di dalam masing-masing kotak terdapat angka yang berada di tengah: '1', '2', '3', '4'. 
+•	Label Skala: Di bawah baris tombol, letakkan dua teks label berukuran kecil (font Poppins, warna abu-abu terang). Di ujung paling kiri di bawah angka 1, tuliskan 'Sangat Tidak Sesuai'. Di ujung paling kanan di bawah angka 4, tuliskan 'Sangat Sesuai'. 
+Isi teks pernyataan untuk masing-masing kartu secara berurutan sebagai berikut:
+1)	Kartu 1: '8. Saat saya mendengar informasi mengenai [IDOL], saya akan mencari tahu lebih lanjut tentangnya'. 
+2)	Kartu 2: '9. Saya mencari informasi untuk mengetahui [IDOL] lebih dalam'.
+3)	Kartu 3: '10. Mempelajari tentang [IDOL] penting bagi saya'.
+4)	Kartu 4: '11. Saya mengetahui data pribadi kehidupan [IDOL]'. 
+5)	Kartu 5: '12. Jika saya melihat cerita tentang [IDOL], saya akan membacanya'.
+4. Bagian Navigasi Bawah (Tombol):
+•	Di luar dan tepat di bawah kartu pertanyaan terakhir, buat area untuk dua tombol navigasi yang sejajar secara horizontal (kiri dan kanan).
+•	Tombol Kiri: Tombol berbentuk oval (pil) dengan latar belakang transparan/putih dan garis tepi abu-abu tipis. Di dalamnya terdapat ikon panah ke kiri diikuti teks font Poppins berwarna abu-abu sedang: 'Sebelumnya'.
+•	Tombol Kanan: Tombol berbentuk oval (pil) dengan latar belakang warna biru pastel/biru pudar agak keabu-abuan (bukan biru tua solid, untuk menandakan tombol belum bisa diklik penuh/sedang dalam tahap pengisian). Tombol berbentuk oval (pil) dengan latar belakang warna biru tua (#004a77). Di dalamnya terdapat teks font Poppins berwarna putih berbunyi: 'Lanjut' diikuti ikon panah ke kanan."
+•	Tombol Kanan (Aktif): Tombol berbentuk oval (pil) dengan latar belakang warna biru tua solid (#004a77) (menandakan tombol sudah bisa diklik karena form telah terisi). Di dalamnya terdapat teks font Poppins berwarna putih berbunyi: 'Lanjut' yang diikuti ikon panah ke kanan berwarna putih.
+ 
+Melanjutkan Asesmen pada Langkah 4
+
+1. Bagian Progress Bar (Indikator Langkah):
+•	Di bagian atas area konten, buat sebuah garis horizontal tebal (progress bar) dengan warna latar abu-abu muda. Isi sekitar 60% dari garis tersebut di sebelah kiri dengan warna biru tua (#004a77) untuk menandakan progres yang sedang berjalan.
+•	Tepat di bawah garis progres tersebut, buat dua teks yang sejajar secara horizontal (kiri dan kanan) menggunakan font Poppins ukuran kecil dan warna abu-abu sedang.
+•	Di sisi kiri tuliskan teks kategori dimensi ketiga: 'Identification'. Buat kata Identification bercetak miring (italic).
+•	Di sisi kanan tuliskan teks: 'Langkah 4 dari 5'.
+2. Bagian Judul dan Instruksi Asesmen:
+•	Di bawah teks indikator langkah, beri jarak (margin) secukupnya.
+•	Judul Bagian: Tambahkan judul rata kiri menggunakan font Playfair Display warna #004a77 (biru tua) berbunyi: 'Bagian 3: Identification (Keterhubungan)'. Buat kata Identification bercetak miring (italic).
+•	Deskripsi Instruksi: Di bawah judul, tambahkan teks deskripsi rata kiri dengan font Poppins warna abu-abu sedang: 'Bacalah setiap pernyataan di bawah ini dengan seksama, kemudian pilih salah satu dari keempat pilihan jawaban yang paling menggambarkan atau mendekati kepribadian Anda dengan skala 1 (Sangat Tidak Sesuai) hingga 4 (Sangat Sesuai).'. 
+3. Bagian Kartu Pertanyaan (Kuesioner):
+Buat enam kartu pertanyaan yang disusun vertikal ke bawah. Setiap kartu (box) berbentuk persegi panjang bersudut melengkung dengan latar belakang putih bersih dan efek bayangan (drop shadow) garis tepi abu-abu yang sangat halus. Di dalam setiap kartu, susun elemen berikut:
+•	Teks Pernyataan: Di bagian atas dalam kartu, gunakan font Poppins semi-bold, warna hitam/abu-abu tua, rata kiri.
+•	Tombol Skala: Di bawah teks pernyataan, buat baris horizontal yang berisi 4 kotak tombol berbentuk persegi panjang dengan sudut melengkung. Latar belakang kotak berwarna putih/abu-abu sangat terang dengan garis tepi tipis. Di dalam masing-masing kotak terdapat angka yang berada di tengah: '1', '2', '3', '4'. 
+•	Label Skala: Di bawah baris tombol, letakkan dua teks label berukuran kecil (font Poppins, warna abu-abu terang). Di ujung paling kiri di bawah angka 1, tuliskan 'Sangat Tidak Sesuai'. Di ujung paling kanan di bawah angka 4, tuliskan 'Sangat Sesuai'. 
+Isi teks pernyataan untuk masing-masing kartu secara berurutan sebagai berikut:
+1)	Kartu 1: '13. Saya memiliki banyak kesamaan keyakinan dengan [IDOL]'. 
+2)	Kartu 2: '14. Saya memiliki banyak opini yang sama dengan [IDOL]'.
+3)	Kartu 3: '15. Saya biasanya setuju dengan [IDOL]'. 
+4)	Kartu 4: '16. Saya biasanya membuat keputusan yang sama seperti [IDOL]'. 
+5)	Kartu 5: '17. Saya bisa memahami sikap [IDOL]'. 
+6)	Kartu 6: '18. Saya menyukai cara [IDOL] menghadapi masalah'.
+
+4. Bagian Navigasi Bawah (Tombol):
+•	Di luar dan tepat di bawah kartu pertanyaan terakhir, buat area untuk dua tombol navigasi yang sejajar secara horizontal (kiri dan kanan).
+•	Tombol Kiri: Tombol berbentuk oval (pil) dengan latar belakang transparan/putih dan garis tepi abu-abu tipis. Di dalamnya terdapat ikon panah ke kiri diikuti teks font Poppins berwarna abu-abu sedang: 'Sebelumnya'.
+•	Tombol Kanan: Tombol berbentuk oval (pil) dengan latar belakang warna biru pastel/biru pudar agak keabu-abuan (bukan biru tua solid, untuk menandakan tombol belum bisa diklik penuh/sedang dalam tahap pengisian). Tombol berbentuk oval (pil) dengan latar belakang warna biru tua (#004a77). Di dalamnya terdapat teks font Poppins berwarna putih berbunyi: 'Lanjut' diikuti ikon panah ke kanan."
+•	Tombol Kanan (Aktif): Tombol berbentuk oval (pil) dengan latar belakang warna biru tua solid (#004a77) (menandakan tombol sudah bisa diklik karena form telah terisi). Di dalamnya terdapat teks font Poppins berwarna putih berbunyi: 'Lanjut' yang diikuti ikon panah ke kanan berwarna putih.
+ 
+Melanjutkan Asesmen pada Langkah 5
+
+1. Bagian Progress Bar (Indikator Langkah):
+•	Di bagian atas area konten, buat sebuah garis horizontal tebal (progress bar) yang terisi penuh (100%) dengan warna biru tua (#004a77) untuk menandakan ini adalah langkah terakhir.
+•	Tepat di bawah garis progres tersebut, buat dua teks yang sejajar secara horizontal (kiri dan kanan) menggunakan font Poppins ukuran kecil dan warna abu-abu sedang.
+•	Di sisi kiri tuliskan teks kategori dimensi keempat: 'Interaction'. Buat kata Interaction bercetak miring (italic).
+•	Di sisi kanan tuliskan teks: 'Langkah 5 dari 5'.
+2. Bagian Judul dan Instruksi Asesmen:
+•	Di bawah teks indikator langkah, beri jarak (margin) secukupnya.
+•	Judul Bagian: Tambahkan judul rata kiri menggunakan font Playfair Display warna #004a77 (biru tua) berbunyi: 'Bagian 4: Interaction (Keterlibatan)'. Buat kata Interaction bercetak miring (italic).
+•	Deskripsi Instruksi: Di bawah judul, tambahkan teks deskripsi rata kiri dengan font Poppins warna abu-abu sedang: 'Bacalah setiap pernyataan di bawah ini dengan seksama, kemudian pilih salah satu dari keempat pilihan jawaban yang paling menggambarkan atau mendekati kepribadian Anda dengan skala 1 (Sangat Tidak Sesuai) hingga 4 (Sangat Sesuai).'. 
+3. Bagian Kartu Pertanyaan (Kuesioner):
+Buat empat kartu pertanyaan yang disusun vertikal ke bawah. Setiap kartu (box) berbentuk persegi panjang bersudut melengkung dengan latar belakang putih bersih dan efek bayangan (drop shadow) garis tepi abu-abu yang sangat halus. Di dalam setiap kartu, susun elemen berikut:
+•	Teks Pernyataan: Di bagian atas dalam kartu, gunakan font Poppins semi-bold, warna hitam/abu-abu tua, rata kiri.
+•	Tombol Skala: Di bawah teks pernyataan, buat baris horizontal yang berisi 4 kotak tombol berbentuk persegi panjang dengan sudut melengkung. Latar belakang kotak berwarna putih/abu-abu sangat terang dengan garis tepi tipis. Di dalam masing-masing kotak terdapat angka yang berada di tengah: '1', '2', '3', '4'. 
+•	Label Skala: Di bawah baris tombol, letakkan dua teks label berukuran kecil (font Poppins, warna abu-abu terang). Di ujung paling kiri di bawah angka 1, tuliskan 'Sangat Tidak Sesuai'. Di ujung paling kanan di bawah angka 4, tuliskan 'Sangat Sesuai'. 
+Isi teks pernyataan untuk masing-masing kartu secara berurutan sebagai berikut:
+1)	Kartu 1: '19. [IDOL] membuat saya merasa seperti teman dekatnya'.
+2)	Kartu 2: '20. [IDOL] menemani saya saat melihat kontennya'. 
+3)	Kartu 3: '21. Saya dapat membayangkan diri sebagai teman [IDOL]'. 
+4)	Kartu 4: '22. [IDOL] memahami konten dan penampilan seperti apa yang saya ingin lihat'. 
+
+4. Bagian Navigasi Bawah (Tombol):
+•	Di luar dan tepat di bawah kartu pertanyaan terakhir, buat area untuk dua tombol navigasi yang sejajar secara horizontal (kiri dan kanan).
+•	Tombol Kiri: Tombol berbentuk oval (pil) dengan latar belakang transparan/putih dan garis tepi abu-abu tipis. Di dalamnya terdapat ikon panah ke kiri diikuti teks font Poppins berwarna abu-abu sedang: 'Sebelumnya'.
+•	Tombol Kanan (Kondisi Belum Lengkap/Inactive): Tombol berbentuk oval memanjang dengan latar belakang warna biru pudar agak keabu-abuan (menandakan belum semua pertanyaan dijawab). Di dalamnya terdapat teks font Poppins berwarna putih berbunyi: 'Kirim Asesmen' diikuti ikon centang di dalam lingkaran (check-circle) berwarna putih.
+•	Tombol Kanan (Kondisi Aktif/Siap Kirim): Berikan instruksi tambahan bahwa saat semua pertanyaan sudah dijawab, tombol tersebut berubah warna menjadi biru tua solid (#004a77), dengan teks 'Kirim Asesmen' dan ikon centang (check-circle) berwarna putih yang tampak menyala/jelas.". Setelah klik Kirim Asesmen akan langsung terarahkan ke halaman Dasbor
+ 
+Buatkan desain halaman 'Dasbor' untuk website berbahasa Indonesia yang minimalis, modern, dan bersih. Tetap gunakan Pengaturan Global, Header, dan Footer yang sama persis seperti instruksi sebelumnya (latar belakang #FDFCF8, font Playfair Display untuk judul, font Poppins untuk teks, warna teks abu-abu tua, aksen #004a77, serta logo ParaScope).
+Khusus untuk Header di halaman ini: Buat teks menu navigasi 'Dasbor' menjadi aktif (bercetak tebal/bold dan berwarna biru tua #004a77) untuk menandakan pengguna sedang berada di halaman tersebut.
+Untuk isi halamannya, susun dengan struktur grid yang rapi sebagai berikut:
+1. Header Dasbor:
+•	Gunakan font Playfair Display warna #004a77 (biru tua) untuk judul besar: 'Dasbor Kamu'.
+•	Di bawahnya, tambahkan teks dengan font Poppins: 'Analisis koneksimu dengan …’. Isi titik-titik tersebut sesuai dengan Nama Figur yang dituliskan saat mengisi profil Asesmen dan berikan Bold pada nama figur tersebut.
+•	Di sisi kanan sejajar dengan judul, buat tombol oval (pil) dengan garis tepi abu-abu tipis, ikon tambah (+), dan teks: 'Asesmen Baru'.
+2. Bagian Utama (Grid Atas):
+•	Kartu Skor Keterikatan (Kiri): Buat persegi panjang besar dengan latar belakang biru tua solid (#004a77).
+1)	Tulis judul putih: 'Skor Keterikatan Digital'.
+2)	Tulis angka besar putih: '… / 88’.
+3)	Sesuaikan isi titik-titik dengan rentang dari Skor minimum = 22 × 1 = 22. Skor maksimum = 22 × 4 = 88
+4)	Di bawahnya, buat label kecil oval latar abu-abu pudar dengan teks putih berdsasarkan skor yang didapatkan sebelumnya dan sesuaikan dengan kategori berikut:
+Kategori	Rentang Skor
+Rendah	22 – 44
+Sedang	45 – 66
+Tinggi	67 – 88
+
+5)	Di bawah label, tambahkan teks deskripsi putih yang disesuaikan dengan skor sebelumnya dan berdsasarkan interprestasi berikut: 
+a)	Rendah (22–44): Anda menikmati konten idola sebagai hiburan, namun tidak terlalu terlibat secara emosional maupun personal.
+b)	Sedang (45–66): Anda cukup mengikuti perkembangan idola dan merasa terhubung dengan beberapa aspek kehidupannya, tetapi masih dapat membedakan hubungan nyata dan hubungan media.
+c)	Tinggi (67–88): Anda memiliki keterikatan yang kuat terhadap idola, sering mencari informasi tentangnya, serta merasakan kedekatan emosional yang cukup tinggi meskipun hubungan tersebut bersifat satu arah.'Figur ini menempati sebagian besar ruang mentalmu. Pertimbangkan untuk mengambil jeda sejenak.'.
+6)	Tambahkan grafik gelombang detak jantung (heartbeat line) samar berwarna biru yang lebih terang di latar belakang kartu.
+•	Kartu Langkah Selanjutnya (Kanan): Buat kartu persegi dengan sudut melengkung, latar putih, dan garis tepi abu-abu halus.
+1)	Tulis judul dengan font Playfair Display berwarna biru tua #004a77: 'Langkah Selanjutnya'.
+2)	Di bawahnya, tambahkan teks Poppins: 'Saran tindakan'.
+3)	Buat dua item daftar berbaris vertikal:
+a)	Ikon otak di dalam kotak biru muda: Teks 'Jurnal Refleksi Diri' (Refleksikan perasaanmu). Ketika di klik akan langsung terarah ke halaman Jurnal
+b)	Ikon lingkaran target di dalam kotak hijau muda: Teks 'Tantangan 7 Hari' (Bangun kebiasaan sehat). Ketika di klik akan langsung terarah ke halaman Tantangan.
+3. Bagian Detail (Grid Bawah):
+•	Kartu Rincian Dimensi (Kiri): Kartu persegi panjang putih dengan garis tepi abu-abu.
+1)	Judul Playfair Display berwarna biru tua #004a77: 'Rincian Dimensi'.
+2)	Teks Poppins: 'Area konsentrasi keterikatanmu'.
+3)	Di bawahnya, buat grafik radar (radar chart) berbentuk segitiga/segi empat dengan titik pusat, yang menunjukkan area keterikatan pada dimensi Interest, Knowledge, Identification, dan Interaction. Berikan warna biru muda transparan di dalam area grafik yang terpilih untuk menunjukkan visualisasi skor. Sesuaikan visualisasi dengan hasil asesmen.
+•	Kartu Riwayat (Kanan): Kartu persegi panjang putih dengan garis tepi abu-abu.
+1)	Judul Playfair Display berwarna biru tua #004a77: 'Riwayat'.
+2)	Teks Poppins: 'Asesmen sebelumnya'.
+3)	Buat daftar vertikal untuk riwayat asesmen:
+a)	'Nama Figur' (Tanggal: Tanggal, bulan, tahun) – skor '…'. Sesuiakan nama figur dengan yang diisi pada profil asesmen. Lalu, sesuaikan tanggal dengan waktu saat pengguna mengisi asesmen. Pada skor ‘…’ isikan sesuai dengan skor yang didapatkan setelah asesmen dengan angka diatas berwarna biru tua #004a77 dan tulisan ‘skor’ dibawah angka berwarna abu-abu
+4)	Setiap baris riwayat harus memiliki latar belakang abu-abu sangat muda dan sudut melengkung untuk memberikan kesan rapi.

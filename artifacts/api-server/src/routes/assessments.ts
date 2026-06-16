@@ -12,11 +12,17 @@ import {
 const router: IRouter = Router();
 
 function getAttachmentLevel(score: number): string {
-  const pct = (score / 90) * 100;
-  if (pct <= 25) return "healthy_admiration";
-  if (pct <= 50) return "moderate_attachment";
-  if (pct <= 75) return "strong_attachment";
-  return "high_dependency";
+  if (score <= 44) return "rendah";
+  if (score <= 66) return "sedang";
+  return "tinggi";
+}
+
+function mapRow(row: typeof assessmentsTable.$inferSelect) {
+  return {
+    ...row,
+    createdAt: row.createdAt.toISOString(),
+    answers: row.answers as number[],
+  };
 }
 
 router.get("/assessments", async (req, res): Promise<void> => {
@@ -30,7 +36,7 @@ router.get("/assessments", async (req, res): Promise<void> => {
     .from(assessmentsTable)
     .where(eq(assessmentsTable.sessionId, sessionId))
     .orderBy(desc(assessmentsTable.createdAt));
-  res.json(ListAssessmentsResponse.parse(rows.map(r => ({ ...r, createdAt: r.createdAt.toISOString(), answers: r.answers as number[] }))));
+  res.json(ListAssessmentsResponse.parse(rows.map(mapRow)));
 });
 
 router.post("/assessments", async (req, res): Promise<void> => {
@@ -47,10 +53,18 @@ router.post("/assessments", async (req, res): Promise<void> => {
   }
 
   const { figureName, figureType, answers } = parsed.data;
-  const affectiveScore = answers.slice(0, 6).reduce((a, b) => a + b, 0);
-  const cognitiveScore = answers.slice(6, 12).reduce((a, b) => a + b, 0);
-  const behaviorScore = answers.slice(12, 18).reduce((a, b) => a + b, 0);
-  const totalScore = affectiveScore + cognitiveScore + behaviorScore;
+
+  if (answers.length !== 22) {
+    res.status(400).json({ error: "Assessment requires exactly 22 answers" });
+    return;
+  }
+
+  // Q1-7: Interest, Q8-12: Knowledge, Q13-18: Identification, Q19-22: Interaction
+  const interestScore = answers.slice(0, 7).reduce((a, b) => a + b, 0);
+  const knowledgeScore = answers.slice(7, 12).reduce((a, b) => a + b, 0);
+  const identificationScore = answers.slice(12, 18).reduce((a, b) => a + b, 0);
+  const interactionScore = answers.slice(18, 22).reduce((a, b) => a + b, 0);
+  const totalScore = interestScore + knowledgeScore + identificationScore + interactionScore;
   const attachmentLevel = getAttachmentLevel(totalScore);
 
   const [row] = await db.insert(assessmentsTable).values({
@@ -59,13 +73,14 @@ router.post("/assessments", async (req, res): Promise<void> => {
     figureType,
     totalScore,
     attachmentLevel,
-    affectiveScore,
-    cognitiveScore,
-    behaviorScore,
+    interestScore,
+    knowledgeScore,
+    identificationScore,
+    interactionScore,
     answers,
   }).returning();
 
-  res.status(201).json(GetAssessmentResponse.parse({ ...row, createdAt: row.createdAt.toISOString(), answers: row.answers as number[] }));
+  res.status(201).json(GetAssessmentResponse.parse(mapRow(row)));
 });
 
 router.get("/assessments/latest", async (req, res): Promise<void> => {
@@ -84,7 +99,7 @@ router.get("/assessments/latest", async (req, res): Promise<void> => {
     res.status(404).json({ error: "No assessment found" });
     return;
   }
-  res.json(GetLatestAssessmentResponse.parse({ ...row, createdAt: row.createdAt.toISOString(), answers: row.answers as number[] }));
+  res.json(GetLatestAssessmentResponse.parse(mapRow(row)));
 });
 
 router.get("/assessments/:id", async (req, res): Promise<void> => {
@@ -103,7 +118,7 @@ router.get("/assessments/:id", async (req, res): Promise<void> => {
     res.status(404).json({ error: "Assessment not found" });
     return;
   }
-  res.json(GetAssessmentResponse.parse({ ...row, createdAt: row.createdAt.toISOString(), answers: row.answers as number[] }));
+  res.json(GetAssessmentResponse.parse(mapRow(row)));
 });
 
 export default router;

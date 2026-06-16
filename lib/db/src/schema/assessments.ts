@@ -9,9 +9,10 @@ export const assessmentsTable = pgTable("assessments", {
   figureType: text("figure_type").notNull(),
   totalScore: integer("total_score").notNull(),
   attachmentLevel: text("attachment_level").notNull(),
-  affectiveScore: integer("affective_score").notNull(),
-  cognitiveScore: integer("cognitive_score").notNull(),
-  behaviorScore: integer("behavior_score").notNull(),
+  interestScore: integer("interest_score").notNull(),
+  knowledgeScore: integer("knowledge_score").notNull(),
+  identificationScore: integer("identification_score").notNull(),
+  interactionScore: integer("interaction_score").notNull(),
   answers: jsonb("answers").notNull().$type<number[]>(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });

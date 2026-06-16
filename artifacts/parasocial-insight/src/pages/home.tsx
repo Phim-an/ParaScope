@@ -27,7 +27,7 @@ export default function Home() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-4xl md:text-6xl lg:text-7xl font-bold font-serif max-w-4xl tracking-tight text-foreground"
         >
-          Yuk, pahami rasa kagum dan kedekatanmu dengan rasa <em className="text-primary not-italic italic">keingintahuan</em>, tanpa menghakimi
+          Jelajahi rasa kagum dan kedekatanmu dengan lebih <em style={{ color: '#004a77' }} className="not-italic italic">sadar</em>, tanpa menghakimi
         </motion.h1>
 
         <motion.p
@@ -60,24 +60,26 @@ export default function Home() {
 
       {/* Features Teaser */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="bg-white border border-gray-100 p-8 rounded-3xl shadow-[0_4px_24px_rgba(0,0,0,0.03)] relative overflow-hidden group"
-        >
-          <div className="absolute -top-4 -right-4 p-8 opacity-5 text-[#004a77]">
-            <Compass className="w-40 h-40" />
-          </div>
-          <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-[#004a77]" style={{ backgroundColor: "#EBF4FF" }}>
-            <Compass className="w-6 h-6" />
-          </div>
-          <h3 className="text-xl font-serif font-bold mb-3 text-foreground">Penemuan Diri</h3>
-          <p className="text-muted-foreground font-sans leading-relaxed text-sm">
-            Ikuti asesmen untuk mengetahui seberapa besar keterikatanmu dengan idola atau kreator favorit. Hasilnya akan membantu kamu memahami berbagai aspek hubungan parasosialmu, mulai dari dimensi interest, knowledge, identification, dan interaction.
-          </p>
-        </motion.div>
+        <Link href="/assessment">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="bg-white border border-gray-100 p-8 rounded-3xl shadow-[0_4px_24px_rgba(0,0,0,0.03)] relative overflow-hidden group cursor-pointer hover:shadow-lg transition-shadow"
+          >
+            <div className="absolute -top-4 -right-4 p-8 opacity-5 text-[#004a77]">
+              <Compass className="w-40 h-40" />
+            </div>
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-[#004a77]" style={{ backgroundColor: "#EBF4FF" }}>
+              <Compass className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-serif font-bold mb-3 text-foreground">Penemuan Diri</h3>
+            <p className="text-muted-foreground font-sans leading-relaxed text-sm">
+              Ikuti asesmen untuk mengetahui seberapa besar keterikatanmu dengan idola atau kreator favorit. Hasilnya akan membantu kamu memahami berbagai aspek hubungan parasosialmu, mulai dari dimensi interest, knowledge, identification, dan interaction.
+            </p>
+          </motion.div>
+        </Link>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -46,7 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   key={item.href}
                   href={item.href}
                   className={`text-sm font-sans transition-colors ${
-                    isActive ? "text-primary font-medium" : "text-gray-500 hover:text-primary"
+                    isActive ? "text-[#004a77] font-bold" : "text-gray-500 font-semibold hover:text-[#004a77]"
                   }`}
                 >
                   {item.label}
@@ -86,8 +86,8 @@ export function Layout({ children }: { children: ReactNode }) {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-sans transition-colors ${
                       isActive
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-gray-500 hover:bg-muted/50 hover:text-primary"
+                        ? "bg-[#004a77]/10 text-[#004a77] font-bold"
+                        : "text-gray-500 font-semibold hover:bg-muted/50 hover:text-[#004a77]"
                     }`}
                   >
                     {item.label}

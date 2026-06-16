@@ -3,7 +3,7 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: Parasocial Insight API
+  description: ParaScope API
 servers:
   - url: /api
     description: Base API path
@@ -290,11 +290,11 @@ components:
           type: array
           items:
             type: integer
-          description: Array of 18 Likert answers (1-5)
+          description: Array of 22 Likert answers (1-4 scale). Q1-7=Interest, Q8-12=Knowledge, Q13-18=Identification, Q19-22=Interaction
 
     Assessment:
       type: object
-      required: [id, sessionId, figureName, figureType, totalScore, attachmentLevel, affectiveScore, cognitiveScore, behaviorScore, answers, createdAt]
+      required: [id, sessionId, figureName, figureType, totalScore, attachmentLevel, interestScore, knowledgeScore, identificationScore, interactionScore, answers, createdAt]
       properties:
         id:
           type: integer
@@ -306,15 +306,22 @@ components:
           type: string
         totalScore:
           type: integer
+          description: Sum of all answers (22-88)
         attachmentLevel:
           type: string
-          enum: [healthy_admiration, moderate_attachment, strong_attachment, high_dependency]
-        affectiveScore:
+          enum: [rendah, sedang, tinggi]
+        interestScore:
           type: integer
-        cognitiveScore:
+          description: Sum of Q1-7 (7-28)
+        knowledgeScore:
           type: integer
-        behaviorScore:
+          description: Sum of Q8-12 (5-20)
+        identificationScore:
           type: integer
+          description: Sum of Q13-18 (6-24)
+        interactionScore:
+          type: integer
+          description: Sum of Q19-22 (4-16)
         answers:
           type: array
           items:

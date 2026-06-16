@@ -82,7 +82,7 @@ export default function About() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
             {[
-              { name: "Anisa Arnindah Jamal", role: "Founder" },
+              { name: "Annisa Arnindah Jamal", role: "Founder" },
               { name: "Alifah Nurzalsabilah", role: "UI/UX Engineer" },
               { name: "Wa Ode Ida Triana", role: "UI/UX Designer" },
               { name: "Serly Dwi Lestari", role: "UI/UX Designer" },

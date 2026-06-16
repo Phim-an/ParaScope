@@ -68,8 +68,8 @@ export default function ArticleDetail() {
 
       <div className="w-full h-px bg-gray-200 mb-10" />
 
-      <div className="prose prose-lg prose-headings:font-serif max-w-none text-gray-600 prose-p:leading-relaxed prose-a:text-primary">
-        <div dangerouslySetContent={{ __html: article.content.replace(/\n/g, '<br/>') }} />
+      <div className="prose prose-lg prose-headings:font-serif max-w-none text-gray-600 prose-p:leading-relaxed prose-a:text-primary whitespace-pre-line leading-relaxed font-sans text-base">
+        {article.content}
       </div>
     </article>
   );

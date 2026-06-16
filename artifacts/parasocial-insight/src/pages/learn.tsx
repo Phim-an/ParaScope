@@ -28,7 +28,7 @@ export default function Learn() {
       <div className="mb-12">
         <h1 className="text-4xl font-serif font-bold tracking-tight mb-4 text-primary">Pusat Edukasi</h1>
         <p className="text-lg text-muted-foreground max-w-2xl">
-          Sumber daya psikoedukasi untuk membantumu memahami sains dari koneksi dan lanskap digital modern.
+          Sumber daya psikoedukasi untuk membantumu memahami koneksi dan lanskap digital modern.
         </p>
       </div>
 

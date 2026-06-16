@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasbor – ParaScope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#004a77'},fontFamily:{serif:['Playfair Display','serif'],sans:['Poppins','sans-serif']}}}}</script>
+  <style>body{background:#FDFCF8;font-family:'Poppins',sans-serif;color:#1f2937}</style>
+</head>
+<body>
+<nav class="sticky top-0 z-50 bg-[#FDFCF8]/95 backdrop-blur-sm border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2"><img src="logo-parascope.png" class="h-8 w-8 object-contain"><span class="text-xl font-serif font-bold text-[#004a77]">ParaScope</span></a>
+    <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-600">
+      <a href="about.html" data-nav class="hover:text-[#004a77] transition-colors">Tentang Kami</a>
+      <a href="assessment.html" data-nav class="hover:text-[#004a77] transition-colors">Asesmen</a>
+      <a href="dashboard.html" data-nav class="hover:text-[#004a77] transition-colors">Dasbor</a>
+      <a href="learn.html" data-nav class="hover:text-[#004a77] transition-colors">Pelajari</a>
+      <a href="journal.html" data-nav class="hover:text-[#004a77] transition-colors">Jurnal</a>
+      <a href="challenge.html" data-nav class="hover:text-[#004a77] transition-colors">Tantangan</a>
+      <a href="community.html" data-nav class="hover:text-[#004a77] transition-colors">Komunitas</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-5xl mx-auto px-6 py-12" id="app"></main>
+
+<footer class="border-t border-gray-200 py-8 mt-8">
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+    <div class="flex items-center gap-2"><img src="logo-parascope.png" class="h-6 w-6 object-contain"><span class="text-sm text-gray-500">ParaScope</span></div>
+    <span class="text-sm text-gray-400 italic">Jelajahi koneksi digital Anda dengan rasa ingin tahu.</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+function radarChart(interest, knowledge, identification, interaction) {
+  const cx=120, cy=120, r=90;
+  const norm = (v,max) => v/max;
+  // top=interest, right=knowledge, bottom=identification, left=interaction
+  const pts = [
+    [cx, cy - r*norm(interest,28)],
+    [cx + r*norm(knowledge,20), cy],
+    [cx, cy + r*norm(identification,24)],
+    [cx - r*norm(interaction,16), cy],
+  ];
+  const poly = pts.map(p=>p.join(',')).join(' ');
+  const grid = [0.25,0.5,0.75,1].map(f=>`<polygon points="${[cx,cy-r*f,cx+r*f,cy,cx,cy+r*f,cx-r*f,cy].reduce((a,v,i)=>i%2?a+(i===1?v:','+v):a+' '+v,'').trim()}" fill="none" stroke="#e5e7eb" stroke-width="1"/>`).join('');
+  return `<svg width="240" height="240" viewBox="0 0 240 240">
+    <line x1="${cx}" y1="${cy-r}" x2="${cx}" y2="${cy+r}" stroke="#e5e7eb" stroke-width="1"/>
+    <line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#e5e7eb" stroke-width="1"/>
+    ${grid}
+    <polygon points="${poly}" fill="#004a77" fill-opacity="0.15" stroke="#004a77" stroke-width="2"/>
+    ${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#004a77"/>`).join('')}
+    <text x="${cx}" y="${cy-r-8}" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Poppins">Interest</text>
+    <text x="${cx+r+8}" y="${cy+4}" text-anchor="start" font-size="11" fill="#6b7280" font-family="Poppins">Knowledge</text>
+    <text x="${cx}" y="${cy+r+16}" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Poppins">Identification</text>
+    <text x="${cx-r-8}" y="${cy+4}" text-anchor="end" font-size="11" fill="#6b7280" font-family="Poppins">Interaction</text>
+  </svg>`;
+}
+
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+}
+
+function render() {
+  const latest = PS.get('ps_latest', null);
+  const history = PS.get('ps_history', []);
+  const app = document.getElementById('app');
+
+  if (!latest) {
+    app.innerHTML = `<div class="text-center py-24">
+      <h1 class="text-3xl font-serif font-bold text-[#004a77] mb-4">Dasbor Kamu</h1>
+      <p class="text-gray-500 mb-8">Belum ada asesmen. Mulai sekarang untuk melihat hasilmu.</p>
+      <a href="assessment.html" class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-white font-semibold" style="background:#004a77">Mulai Asesmen</a>
+    </div>`;
+    return;
+  }
+
+  const lvlText = {rendah:'Rendah',sedang:'Sedang',tinggi:'Tinggi'};
+  const lvlDesc = {
+    rendah:'Anda menikmati konten idola sebagai hiburan, namun tidak terlalu terlibat secara emosional maupun personal.',
+    sedang:'Anda cukup mengikuti perkembangan idola dan merasa terhubung dengan beberapa aspek kehidupannya, tetapi masih dapat membedakan hubungan nyata dan hubungan media.',
+    tinggi:'Anda memiliki keterikatan yang kuat terhadap idola, sering mencari informasi tentangnya, serta merasakan kedekatan emosional yang cukup tinggi meskipun hubungan tersebut bersifat satu arah. Figur ini menempati sebagian besar ruang mentalmu. Pertimbangkan untuk mengambil jeda sejenak.',
+  };
+
+  app.innerHTML = `
+    <!-- Header -->
+    <div class="flex justify-between items-start mb-10">
+      <div>
+        <h1 class="text-4xl font-serif font-bold text-[#004a77]">Dasbor Kamu</h1>
+        <p class="text-gray-500 mt-1">Analisis koneksimu dengan <strong>${latest.figureName}</strong></p>
+      </div>
+      <a href="assessment.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 bg-white text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Asesmen Baru
+      </a>
+    </div>
+
+    <!-- Top grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <!-- Score card -->
+      <div class="rounded-3xl p-8 relative overflow-hidden" style="background:#004a77">
+        <svg class="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 400 200" preserveAspectRatio="none">
+          <polyline points="0,100 40,60 80,140 120,20 160,120 200,80 240,100 280,40 320,120 360,60 400,100" fill="none" stroke="white" stroke-width="3"/>
+        </svg>
+        <p class="text-blue-200 text-sm font-medium mb-2">Skor Keterikatan Digital</p>
+        <p class="text-white text-6xl font-bold font-serif mb-3">${latest.totalScore} <span class="text-3xl text-blue-200 font-normal">/ 88</span></p>
+        <span class="inline-block px-3 py-1 rounded-full text-xs text-white font-semibold mb-4" style="background:rgba(255,255,255,0.2)">${lvlText[latest.attachmentLevel]}</span>
+        <p class="text-blue-100 text-sm leading-relaxed">${lvlDesc[latest.attachmentLevel]}</p>
+      </div>
+
+      <!-- Next steps -->
+      <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-8">
+        <h2 class="text-xl font-serif font-bold text-[#004a77] mb-1">Langkah Selanjutnya</h2>
+        <p class="text-gray-500 text-sm mb-6">Saran tindakan</p>
+        <div class="space-y-4">
+          <a href="journal.html" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors cursor-pointer">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#EBF4FF">
+              <svg class="w-6 h-6 text-[#004a77]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div><p class="font-semibold text-gray-800">Jurnal Refleksi Diri</p><p class="text-xs text-gray-500">Refleksikan perasaanmu</p></div>
+          </a>
+          <a href="challenge.html" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors cursor-pointer">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#F0FDF4">
+              <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <div><p class="font-semibold text-gray-800">Tantangan 7 Hari</p><p class="text-xs text-gray-500">Bangun kebiasaan sehat</p></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Radar -->
+      <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-8">
+        <h2 class="text-xl font-serif font-bold text-[#004a77] mb-1">Rincian Dimensi</h2>
+        <p class="text-gray-500 text-sm mb-6">Area konsentrasi keterikatanmu</p>
+        <div class="flex justify-center">${radarChart(latest.interestScore,latest.knowledgeScore,latest.identificationScore,latest.interactionScore)}</div>
+      </div>
+
+      <!-- History -->
+      <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-8">
+        <h2 class="text-xl font-serif font-bold text-[#004a77] mb-1">Riwayat</h2>
+        <p class="text-gray-500 text-sm mb-6">Asesmen sebelumnya</p>
+        <div class="space-y-3">
+          ${history.map(h=>`
+            <div class="flex items-center justify-between bg-gray-50 rounded-2xl px-4 py-3">
+              <div>
+                <p class="font-semibold text-gray-800 text-sm">${h.figureName}</p>
+                <p class="text-xs text-gray-400">${fmtDate(h.createdAt)}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xl font-bold" style="color:#004a77">${h.totalScore}</p>
+                <p class="text-xs text-gray-400">skor</p>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+render();
+</script>
+</body>
+</html>

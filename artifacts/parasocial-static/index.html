@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParaScope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#004a77'},fontFamily:{serif:['Playfair Display','serif'],sans:['Poppins','sans-serif']}}}}</script>
+  <style>body{background:#FDFCF8;font-family:'Poppins',sans-serif;color:#1f2937}</style>
+</head>
+<body>
+<!-- NAV -->
+<nav class="sticky top-0 z-50 bg-[#FDFCF8]/95 backdrop-blur-sm border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2">
+      <img src="logo-parascope.png" alt="ParaScope" class="h-8 w-8 object-contain">
+      <span class="text-xl font-serif font-bold text-[#004a77]">ParaScope</span>
+    </a>
+    <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-600">
+      <a href="about.html" data-nav class="hover:text-[#004a77] transition-colors">Tentang Kami</a>
+      <a href="assessment.html" data-nav class="hover:text-[#004a77] transition-colors">Asesmen</a>
+      <a href="dashboard.html" data-nav class="hover:text-[#004a77] transition-colors">Dasbor</a>
+      <a href="learn.html" data-nav class="hover:text-[#004a77] transition-colors">Pelajari</a>
+      <a href="journal.html" data-nav class="hover:text-[#004a77] transition-colors">Jurnal</a>
+      <a href="challenge.html" data-nav class="hover:text-[#004a77] transition-colors">Tantangan</a>
+      <a href="community.html" data-nav class="hover:text-[#004a77] transition-colors">Komunitas</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<main>
+<section class="relative pt-20 pb-12 flex flex-col items-center text-center px-6">
+  <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium mb-8" style="background:#EBF4FF;color:#004a77">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+    Kenali Hubungan Digitalmu
+  </div>
+  <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold font-serif max-w-4xl tracking-tight text-gray-900">
+    Jelajahi rasa kagum dan kedekatanmu dengan lebih <em style="color:#004a77;font-style:italic">sadar</em>, tanpa menghakimi
+  </h1>
+  <p class="mt-6 text-lg md:text-xl text-gray-500 font-sans max-w-3xl">
+    Teman yang siap membantu kamu memahami hubungan parasosial dengan idola, kreator, atau influencer favoritmu. Cari tahu seberapa dekat keterikatanmu, refleksikan kebiasaanmu, dan bangun hubungan yang lebih sehat dengan dunia digital
+  </p>
+  <div class="mt-10 flex flex-col sm:flex-row gap-4">
+    <a href="assessment.html" class="inline-flex items-center gap-2 h-14 px-8 text-base rounded-full font-semibold text-white transition-all hover:opacity-90" style="background:#004a77">
+      Mulai Asesmen
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+    <a href="about.html" class="inline-flex items-center gap-2 h-14 px-8 text-base rounded-full font-semibold text-gray-700 border border-gray-200 bg-white transition-all hover:bg-gray-50">
+      Pelajari Lebih Lanjut
+    </a>
+  </div>
+</section>
+
+<!-- FEATURE CARDS -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto w-full px-6 pb-24">
+  <a href="assessment.html" class="bg-white border border-gray-100 p-8 rounded-3xl shadow-sm relative overflow-hidden hover:shadow-md transition-shadow cursor-pointer block">
+    <div class="absolute -top-4 -right-4 p-8 opacity-5 text-[#004a77]"><svg class="w-40 h-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style="background:#EBF4FF;color:#004a77">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+    </div>
+    <h3 class="text-xl font-serif font-bold mb-3 text-gray-900">Penemuan Diri</h3>
+    <p class="text-gray-500 font-sans leading-relaxed text-sm">Ikuti asesmen untuk mengetahui seberapa besar keterikatanmu dengan idola atau kreator favorit. Hasilnya akan membantu kamu memahami berbagai aspek hubungan parasosialmu, mulai dari dimensi interest, knowledge, identification, dan interaction.</p>
+  </a>
+
+  <div class="bg-white border border-gray-100 p-8 rounded-3xl shadow-sm relative overflow-hidden">
+    <div class="absolute -top-4 -right-4 p-8 opacity-5 text-green-600"><svg class="w-40 h-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+    <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style="background:#ECFDF5;color:#16a34a">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </div>
+    <h3 class="text-xl font-serif font-bold mb-3 text-gray-900">Refleksi Diri</h3>
+    <p class="text-gray-500 font-sans leading-relaxed text-sm">Gunakan panduan refleksi dan challenge 7 hari untuk membantu menjaga hubungan yang lebih sehat dengan idola favoritmu, tanpa kehilangan kesenangan menjadi seorang penggemar.</p>
+  </div>
+
+  <div class="bg-white border border-gray-100 p-8 rounded-3xl shadow-sm relative overflow-hidden">
+    <div class="absolute -top-4 -right-4 p-8 opacity-5 text-gray-500"><svg class="w-40 h-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style="background:#F3F4F6;color:#6b7280">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <h3 class="text-xl font-serif font-bold mb-3 text-gray-900">Komunitas</h3>
+    <p class="text-gray-500 font-sans leading-relaxed text-sm">Bagikan pengalamanmu secara anonim dengan sesama penggemar yang memiliki pengalaman serupa denganmu</p>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-gray-200 py-8">
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <img src="logo-parascope.png" alt="" class="h-6 w-6 object-contain">
+      <span class="text-sm text-gray-500">ParaScope</span>
+    </div>
+    <span class="text-sm text-gray-400 italic">Jelajahi koneksi digital Anda dengan rasa ingin tahu.</span>
+  </div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>

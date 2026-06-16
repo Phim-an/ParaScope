@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tantangan – ParaScope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#004a77'},fontFamily:{serif:['Playfair Display','serif'],sans:['Poppins','sans-serif']}}}}</script>
+  <style>body{background:#FDFCF8;font-family:'Poppins',sans-serif;color:#1f2937}</style>
+</head>
+<body>
+<nav class="sticky top-0 z-50 bg-[#FDFCF8]/95 backdrop-blur-sm border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2"><img src="logo-parascope.png" class="h-8 w-8 object-contain"><span class="text-xl font-serif font-bold text-[#004a77]">ParaScope</span></a>
+    <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-600">
+      <a href="about.html" data-nav class="hover:text-[#004a77] transition-colors">Tentang Kami</a>
+      <a href="assessment.html" data-nav class="hover:text-[#004a77] transition-colors">Asesmen</a>
+      <a href="dashboard.html" data-nav class="hover:text-[#004a77] transition-colors">Dasbor</a>
+      <a href="learn.html" data-nav class="hover:text-[#004a77] transition-colors">Pelajari</a>
+      <a href="journal.html" data-nav class="hover:text-[#004a77] transition-colors">Jurnal</a>
+      <a href="challenge.html" data-nav class="hover:text-[#004a77] transition-colors">Tantangan</a>
+      <a href="community.html" data-nav class="hover:text-[#004a77] transition-colors">Komunitas</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-4xl mx-auto px-6 py-12">
+  <div class="mb-10">
+    <h1 class="text-4xl font-serif font-bold text-[#004a77] mb-2">Tantangan 7 Hari</h1>
+    <p class="text-gray-500">Bangun kebiasaan sehat dalam hubunganmu dengan dunia digital. Selesaikan satu tantangan per hari.</p>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 mb-8" id="progress-card"></div>
+
+  <!-- Challenge cards -->
+  <div class="space-y-4" id="challenge-list"></div>
+
+  <!-- Reset button -->
+  <div class="text-center mt-8">
+    <button onclick="resetChallenge()" class="text-sm text-gray-400 hover:text-red-500 transition-colors underline">Reset tantangan</button>
+  </div>
+</main>
+
+<footer class="border-t border-gray-200 py-8 mt-8">
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+    <div class="flex items-center gap-2"><img src="logo-parascope.png" class="h-6 w-6 object-contain"><span class="text-sm text-gray-500">ParaScope</span></div>
+    <span class="text-sm text-gray-400 italic">Jelajahi koneksi digital Anda dengan rasa ingin tahu.</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+const CHALLENGES = [
+  {day:1, title:'Catat Waktumu', description:'Catat berapa banyak waktu yang kamu habiskan untuk mengikuti konten idolamu hari ini. Tidak perlu mengubah apa pun dulu — cukup amati.', category:'Kesadaran', goal:'Observasi diri tanpa penilaian'},
+  {day:2, title:'Satu Jam Bebas Layar', description:'Sisihkan satu jam tanpa membuka media sosial atau konten idolamu. Gunakan waktu itu untuk aktivitas yang kamu sukai.', category:'Keseimbangan', goal:'1 jam tanpa layar'},
+  {day:3, title:'Hubungi Seseorang yang Nyata', description:'Kirim pesan kepada teman atau anggota keluarga yang sudah lama tidak kamu hubungi. Tanyakan kabar mereka dengan tulus.', category:'Koneksi', goal:'1 percakapan bermakna'},
+  {day:4, title:'Jurnal Emosi', description:'Tuliskan tiga emosi yang kamu rasakan saat mengikuti konten idolamu hari ini. Apa yang memicunya?', category:'Refleksi', goal:'3 emosi yang dicatat'},
+  {day:5, title:'Kurangi 50%', description:'Hari ini, kurangi separuh dari waktu yang biasanya kamu habiskan untuk konten idolamu. Perhatikan bagaimana perasaanmu.', category:'Batasan', goal:'Kurangi 50% waktu layar'},
+  {day:6, title:'Temukan Inspirasi Baru', description:'Cari satu hal baru yang ingin kamu pelajari atau coba, yang tidak berkaitan dengan idolamu. Bisa berupa hobi, keterampilan, atau topik apa pun.', category:'Eksplorasi', goal:'1 minat baru ditemukan'},
+  {day:7, title:'Refleksi Akhir Minggu', description:'Tuliskan apa yang kamu pelajari tentang dirimu sendiri selama 7 hari ini. Apa yang ingin kamu pertahankan ke depannya?', category:'Integrasi', goal:'Refleksi 1 minggu'},
+];
+
+const catColors = {
+  'Kesadaran':'bg-blue-100 text-blue-700',
+  'Keseimbangan':'bg-purple-100 text-purple-700',
+  'Koneksi':'bg-pink-100 text-pink-700',
+  'Refleksi':'bg-amber-100 text-amber-700',
+  'Batasan':'bg-orange-100 text-orange-700',
+  'Eksplorasi':'bg-green-100 text-green-700',
+  'Integrasi':'bg-teal-100 text-teal-700',
+};
+
+function getState() {
+  return PS.get('ps_challenge', {completedDays:[], startedAt: new Date().toISOString()});
+}
+
+function renderProgress() {
+  const state = getState();
+  const done = state.completedDays.length;
+  const pct = Math.round((done/7)*100);
+  document.getElementById('progress-card').innerHTML = `
+    <div class="flex justify-between items-center mb-3">
+      <span class="font-semibold text-gray-800">Progress</span>
+      <span class="text-sm text-gray-500">${done}/7 selesai</span>
+    </div>
+    <div class="w-full h-3 bg-gray-100 rounded-full mb-1">
+      <div class="h-3 rounded-full transition-all duration-500" style="width:${pct}%;background:#004a77"></div>
+    </div>
+    <div class="flex justify-between text-xs text-gray-400 mt-1"><span>Hari 1</span><span>Hari 7</span></div>
+    ${done===7?`<div class="mt-4 rounded-xl p-4 text-center" style="background:#EBF4FF"><p class="font-semibold text-[#004a77]">🎉 Selamat! Kamu menyelesaikan semua tantangan!</p><p class="text-sm text-[#004a77]/70 mt-1">Kamu telah mengambil langkah besar menuju hubungan yang lebih sehat.</p></div>`:''}
+  `;
+}
+
+function renderChallenges() {
+  const state = getState();
+  const completed = state.completedDays;
+  const nextDay = completed.length + 1;
+
+  document.getElementById('challenge-list').innerHTML = CHALLENGES.map(c => {
+    const isDone = completed.includes(c.day);
+    const isActive = c.day === nextDay;
+    const isLocked = !isDone && !isActive;
+
+    return `<div class="rounded-3xl border p-6 transition-all ${isDone ? 'bg-[#004a77] border-[#004a77]' : isActive ? 'bg-white border-gray-100 shadow-sm' : 'bg-white border-gray-100 opacity-50'}">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 text-lg font-bold ${isDone ? 'bg-white/20 text-white' : isLocked ? 'bg-gray-100 text-gray-400' : 'text-white'}" style="${isActive?'background:#004a77;':''} font-serif">
+          ${isDone ? '✓' : isLocked ? '🔒' : c.day}
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${isDone ? 'bg-white/20 text-white' : catColors[c.category]||'bg-gray-100 text-gray-600'}">${c.category}</span>
+            <span class="text-xs ${isDone ? 'text-blue-200' : 'text-gray-400'}">Hari ${c.day}</span>
+          </div>
+          <h3 class="font-serif font-bold text-lg mb-1 ${isDone?'text-white':'text-gray-900'}">${c.title}</h3>
+          <p class="text-sm leading-relaxed ${isDone?'text-blue-100':'text-gray-500'}">${c.description}</p>
+          <div class="flex items-center gap-2 mt-3">
+            <svg class="w-4 h-4 ${isDone?'text-blue-200':'text-[#004a77]'}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="text-xs font-medium ${isDone?'text-blue-200':'text-[#004a77]'}">Target: ${c.goal}</span>
+          </div>
+          ${isActive ? `<button onclick="complete(${c.day})" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[#004a77] text-sm font-semibold bg-white hover:bg-blue-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Tandai Selesai
+          </button>` : ''}
+          ${isDone ? `<span class="mt-4 inline-flex items-center gap-1 text-xs text-blue-200"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Selesai</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function complete(day) {
+  const state = getState();
+  if (!state.completedDays.includes(day)) {
+    state.completedDays.push(day);
+    PS.set('ps_challenge', state);
+  }
+  renderProgress();
+  renderChallenges();
+}
+
+function resetChallenge() {
+  if (confirm('Reset semua progress tantangan?')) {
+    PS.set('ps_challenge', {completedDays:[], startedAt: new Date().toISOString()});
+    renderProgress();
+    renderChallenges();
+  }
+}
+
+renderProgress();
+renderChallenges();
+</script>
+</body>
+</html>

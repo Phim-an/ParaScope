@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komunitas – ParaScope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#004a77'},fontFamily:{serif:['Playfair Display','serif'],sans:['Poppins','sans-serif']}}}}</script>
+  <style>body{background:#FDFCF8;font-family:'Poppins',sans-serif;color:#1f2937}</style>
+</head>
+<body>
+<nav class="sticky top-0 z-50 bg-[#FDFCF8]/95 backdrop-blur-sm border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2"><img src="logo-parascope.png" class="h-8 w-8 object-contain"><span class="text-xl font-serif font-bold text-[#004a77]">ParaScope</span></a>
+    <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-600">
+      <a href="about.html" data-nav class="hover:text-[#004a77] transition-colors">Tentang Kami</a>
+      <a href="assessment.html" data-nav class="hover:text-[#004a77] transition-colors">Asesmen</a>
+      <a href="dashboard.html" data-nav class="hover:text-[#004a77] transition-colors">Dasbor</a>
+      <a href="learn.html" data-nav class="hover:text-[#004a77] transition-colors">Pelajari</a>
+      <a href="journal.html" data-nav class="hover:text-[#004a77] transition-colors">Jurnal</a>
+      <a href="challenge.html" data-nav class="hover:text-[#004a77] transition-colors">Tantangan</a>
+      <a href="community.html" data-nav class="hover:text-[#004a77] transition-colors">Komunitas</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-5xl mx-auto px-6 py-12">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+    <div>
+      <h1 class="text-4xl font-serif font-bold text-[#004a77] mb-2">Komunitas</h1>
+      <p class="text-gray-500">Ruang aman untuk berbagi pengalaman secara anonim dengan sesama penggemar.</p>
+    </div>
+    <button onclick="openModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-white text-sm font-semibold hover:opacity-90 transition-colors flex-shrink-0" style="background:#004a77">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      Bagikan Cerita
+    </button>
+  </div>
+
+  <!-- Filter -->
+  <div class="flex gap-2 mb-6 flex-wrap" id="filter-btns"></div>
+
+  <!-- Posts -->
+  <div class="space-y-4" id="posts-list"></div>
+</main>
+
+<!-- Modal -->
+<div id="modal" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="display:none!important">
+  <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" onclick="closeModal()"></div>
+  <div class="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full p-8 z-10">
+    <h2 class="text-2xl font-serif font-bold text-[#004a77] mb-1">Bagikan Ceritamu</h2>
+    <p class="text-gray-400 text-sm mb-6">Semua cerita dibagikan secara anonim</p>
+    <div class="mb-4">
+      <label class="block text-sm font-semibold text-gray-700 mb-1">Kategori</label>
+      <select id="post-cat" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#004a77] bg-white">
+        <option>Pengalaman</option>
+        <option>Pertanyaan</option>
+        <option>Tips</option>
+        <option>Curhat</option>
+      </select>
+    </div>
+    <div class="mb-4">
+      <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Samaran</label>
+      <input id="post-nick" type="text" placeholder="cth. PenggemarRahasia, AnonFan123" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#004a77] transition-all">
+    </div>
+    <div class="mb-6">
+      <label class="block text-sm font-semibold text-gray-700 mb-1">Ceritamu</label>
+      <textarea id="post-text" rows="4" placeholder="Tulis cerita atau pertanyaanmu di sini..." class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm resize-none outline-none focus:border-[#004a77] transition-all"></textarea>
+    </div>
+    <div class="flex justify-between">
+      <button onclick="closeModal()" class="px-5 py-2.5 rounded-full border border-gray-200 text-sm text-gray-500 hover:bg-gray-50">Batal</button>
+      <button onclick="submitPost()" class="px-6 py-2.5 rounded-full text-white text-sm font-semibold hover:opacity-90" style="background:#004a77">Kirim</button>
+    </div>
+  </div>
+</div>
+
+<footer class="border-t border-gray-200 py-8 mt-8">
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+    <div class="flex items-center gap-2"><img src="logo-parascope.png" class="h-6 w-6 object-contain"><span class="text-sm text-gray-500">ParaScope</span></div>
+    <span class="text-sm text-gray-400 italic">Jelajahi koneksi digital Anda dengan rasa ingin tahu.</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+const SEED_POSTS = [
+  {id:-1, category:'Pengalaman', nickname:'PenggemarBintang', content:'Setelah menggunakan ParaScope, aku sadar bahwa aku menghabiskan lebih dari 4 jam sehari untuk mengikuti konten idolaku. Aku tidak menyadari betapa banyak waktu yang sebenarnya terpakai. Sekarang aku mencoba membatasi diri.', likes:24, createdAt:'2025-03-01T10:00:00Z', likedByMe:false},
+  {id:-2, category:'Pertanyaan', nickname:'FanBaru22', content:'Apakah normal untuk merasa sedih ketika idola kita tidak aktif di media sosial? Aku sering merasa gelisah kalau tidak ada update dari mereka. Mungkin ada yang punya tips untuk mengatasinya?', likes:18, createdAt:'2025-03-02T14:00:00Z', likedByMe:false},
+  {id:-3, category:'Tips', nickname:'PenggemarBijak', content:'Tips dari aku: Coba buat "hari bebas idola" sekali seminggu. Hari itu, jangan buka media sosial atau konten terkait idolamu sama sekali. Awalnya berat, tapi lama-lama kamu akan merasa lebih seimbang dan justru lebih menikmati konten mereka ketika kamu menontonnya.', likes:31, createdAt:'2025-03-03T09:00:00Z', likedByMe:false},
+  {id:-4, category:'Curhat', nickname:'FanLama', content:'Jujur, aku sudah jadi penggemar selama 5 tahun dan baru sekarang menyadari betapa besar pengaruh idolaku terhadap keputusan-keputusan dalam hidupku. Dari gaya berpakaian sampai cara berpikir. Bukan hal yang buruk, tapi penting untuk tetap tahu siapa diri kita sendiri.', likes:42, createdAt:'2025-03-04T16:00:00Z', likedByMe:false},
+];
+
+const CATS = ['Semua','Pengalaman','Pertanyaan','Tips','Curhat'];
+const catColors = {'Pengalaman':'bg-blue-100 text-blue-700','Pertanyaan':'bg-amber-100 text-amber-700','Tips':'bg-green-100 text-green-700','Curhat':'bg-pink-100 text-pink-700'};
+
+let activeFilter = 'Semua';
+
+function getPosts() {
+  return PS.get('ps_forum', SEED_POSTS);
+}
+
+function savePosts(posts) {
+  PS.set('ps_forum', posts);
+}
+
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+}
+
+function renderFilters() {
+  document.getElementById('filter-btns').innerHTML = CATS.map(c=>`
+    <button onclick="setFilter('${c}')" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${c===activeFilter ? 'text-white' : 'bg-white border border-gray-200 text-gray-600 hover:border-[#004a77]/40'}" style="${c===activeFilter?'background:#004a77;':''}">
+      ${c}
+    </button>`).join('');
+}
+
+function setFilter(cat) { activeFilter=cat; renderFilters(); renderPosts(); }
+
+function toggleLike(id) {
+  const posts = getPosts();
+  const p = posts.find(x=>x.id===id);
+  if (!p) return;
+  p.likedByMe = !p.likedByMe;
+  p.likes += p.likedByMe ? 1 : -1;
+  savePosts(posts);
+  renderPosts();
+}
+
+function renderPosts() {
+  const posts = getPosts();
+  const filtered = activeFilter==='Semua' ? posts : posts.filter(p=>p.category===activeFilter);
+  const el = document.getElementById('posts-list');
+  if (!filtered.length) {
+    el.innerHTML = `<div class="text-center py-12 text-gray-400"><p class="text-4xl mb-3">💬</p><p class="text-sm">Belum ada cerita di kategori ini. Jadilah yang pertama berbagi!</p></div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(p=>`
+    <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6">
+      <div class="flex items-start justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background:#004a77">${p.nickname.charAt(0).toUpperCase()}</div>
+          <div>
+            <p class="font-semibold text-gray-800 text-sm">${p.nickname}</p>
+            <p class="text-xs text-gray-400">${fmtDate(p.createdAt)}</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold px-2 py-1 rounded-full ${catColors[p.category]||'bg-gray-100 text-gray-600'}">${p.category}</span>
+      </div>
+      <p class="text-gray-700 text-sm leading-relaxed mb-4">${p.content}</p>
+      <button onclick="toggleLike(${p.id})" class="inline-flex items-center gap-1.5 text-sm transition-colors ${p.likedByMe?'font-semibold':'text-gray-400 hover:text-[#004a77]'}" style="${p.likedByMe?'color:#004a77':''}">
+        <svg class="w-4 h-4 ${p.likedByMe?'fill-current':''}" fill="${p.likedByMe?'#004a77':'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
+        ${p.likes} Helpful
+      </button>
+    </div>`).join('');
+}
+
+function openModal() {
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+
+function submitPost() {
+  const cat = document.getElementById('post-cat').value;
+  const nick = document.getElementById('post-nick').value.trim();
+  const text = document.getElementById('post-text').value.trim();
+  if (!nick || !text) { alert('Nama samaran dan cerita harus diisi.'); return; }
+  const posts = getPosts();
+  const newId = Date.now();
+  posts.unshift({id:newId, category:cat, nickname:nick, content:text, likes:0, createdAt:new Date().toISOString(), likedByMe:false});
+  savePosts(posts);
+  document.getElementById('post-nick').value='';
+  document.getElementById('post-text').value='';
+  closeModal();
+  activeFilter='Semua';
+  renderFilters();
+  renderPosts();
+}
+
+renderFilters();
+renderPosts();
+</script>
+</body>
+</html>

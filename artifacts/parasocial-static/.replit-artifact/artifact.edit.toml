@@ -1,0 +1,17 @@
+kind = "web"
+previewPath = "/parasocial-static"
+title = "ParaScope Static"
+version = "1.0.0"
+id = "artifacts/parasocial-static"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/parasocial-static" ]
+localPort = 5173
+
+[services.development]
+run = "python3 server.py"
+
+[services.env]
+PORT = "5173"

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asesmen – ParaScope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#004a77'},fontFamily:{serif:['Playfair Display','serif'],sans:['Poppins','sans-serif']}}}}</script>
+  <style>body{background:#FDFCF8;font-family:'Poppins',sans-serif;color:#1f2937}</style>
+</head>
+<body>
+<nav class="sticky top-0 z-50 bg-[#FDFCF8]/95 backdrop-blur-sm border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2"><img src="logo-parascope.png" class="h-8 w-8 object-contain"><span class="text-xl font-serif font-bold text-[#004a77]">ParaScope</span></a>
+    <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-600">
+      <a href="about.html" data-nav class="hover:text-[#004a77] transition-colors">Tentang Kami</a>
+      <a href="assessment.html" data-nav class="hover:text-[#004a77] transition-colors">Asesmen</a>
+      <a href="dashboard.html" data-nav class="hover:text-[#004a77] transition-colors">Dasbor</a>
+      <a href="learn.html" data-nav class="hover:text-[#004a77] transition-colors">Pelajari</a>
+      <a href="journal.html" data-nav class="hover:text-[#004a77] transition-colors">Jurnal</a>
+      <a href="challenge.html" data-nav class="hover:text-[#004a77] transition-colors">Tantangan</a>
+      <a href="community.html" data-nav class="hover:text-[#004a77] transition-colors">Komunitas</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-2xl mx-auto px-6 py-12" id="app"></main>
+
+<footer class="border-t border-gray-200 py-8 mt-8">
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+    <div class="flex items-center gap-2"><img src="logo-parascope.png" class="h-6 w-6 object-contain"><span class="text-sm text-gray-500">ParaScope</span></div>
+    <span class="text-sm text-gray-400 italic">Jelajahi koneksi digital Anda dengan rasa ingin tahu.</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+const QUESTIONS = [
+  "1. Saya tertarik untuk melihat penampilan atau konten [IDOL]",
+  "2. Saya suka melihat penampilan yang dibawakan oleh [IDOL]",
+  "3. Saya tertarik pada [IDOL]",
+  "4. Saya peduli tentang apa yang terjadi pada [IDOL]",
+  "5. Saya harap [IDOL] mencapai impiannya",
+  "6. Saya akan mengikuti [IDOL] dengan akun lain jika ia membuat akun di situs media sosial",
+  "7. Saya suka melihat konten mengenai [IDOL] yang dibuat oleh pihak lain",
+  "8. Saat saya mendengar informasi mengenai [IDOL], saya akan mencari tahu lebih lanjut tentangnya",
+  "9. Saya mencari informasi untuk mengetahui [IDOL] lebih dalam",
+  "10. Mempelajari tentang [IDOL] penting bagi saya",
+  "11. Saya mengetahui data pribadi kehidupan [IDOL]",
+  "12. Jika saya melihat cerita tentang [IDOL], saya akan membacanya",
+  "13. Saya memiliki banyak kesamaan keyakinan dengan [IDOL]",
+  "14. Saya memiliki banyak opini yang sama dengan [IDOL]",
+  "15. Saya biasanya setuju dengan [IDOL]",
+  "16. Saya biasanya membuat keputusan yang sama seperti [IDOL]",
+  "17. Saya bisa memahami sikap [IDOL]",
+  "18. Saya menyukai cara [IDOL] menghadapi masalah",
+  "19. [IDOL] membuat saya merasa seperti teman dekatnya",
+  "20. [IDOL] menemani saya saat melihat kontennya",
+  "21. Saya dapat membayangkan diri sebagai teman [IDOL]",
+  "22. [IDOL] memahami konten dan penampilan seperti apa yang saya ingin lihat",
+];
+
+const STEPS = [
+  {label:'Profil', progress:5, range:null},
+  {label:'Interest', italic:true, progress:20, range:[0,6], title:'Bagian 1: <em>Interest</em> (Ketertarikan)'},
+  {label:'Knowledge', italic:true, progress:40, range:[7,11], title:'Bagian 2: <em>Knowledge</em> (Pengetahuan)'},
+  {label:'Identification', italic:true, progress:60, range:[12,17], title:'Bagian 3: <em>Identification</em> (Keterhubungan)'},
+  {label:'Interaction', italic:true, progress:100, range:[18,21], title:'Bagian 4: <em>Interaction</em> (Keterlibatan)'},
+];
+
+const FIGURE_TYPES = [
+  {val:'kpop_idol', label:'Idol K-Pop'},
+  {val:'influencer', label:'Influencer'},
+  {val:'streamer', label:'Streamer'},
+  {val:'celebrity', label:'Selebriti'},
+  {val:'content_creator', label:'Content Creator'},
+  {val:'other', label:'Lainnya'},
+];
+
+let step = 0; // 0-4
+let figureName = '';
+let figureType = '';
+let answers = new Array(22).fill(0);
+
+function canProceed() {
+  if (step === 0) return figureName.trim() !== '' && figureType !== '';
+  const [s,e] = STEPS[step].range;
+  return answers.slice(s, e+1).every(a => a !== 0);
+}
+
+function replaceIdol(text) {
+  const name = figureName.trim() || '[IDOL]';
+  return text.replace(/\[IDOL\]/g, `<strong>${name}</strong>`);
+}
+
+function render() {
+  const cfg = STEPS[step];
+  const labelLeft = cfg.italic ? `<em>${cfg.label}</em>` : cfg.label;
+  const stepLabel = `Langkah ${step+1} dari 5`;
+  const ok = canProceed();
+
+  let content = `
+    <div class="mb-6">
+      <div class="w-full h-2 bg-gray-200 rounded-full mb-2">
+        <div class="h-2 rounded-full transition-all duration-500" style="width:${cfg.progress}%;background:#004a77"></div>
+      </div>
+      <div class="flex justify-between text-xs text-gray-500">
+        <span class="font-sans">${labelLeft}</span>
+        <span class="font-sans">${stepLabel}</span>
+      </div>
+    </div>
+  `;
+
+  if (step === 0) {
+    content += `
+      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 mb-6">
+        <h2 class="text-2xl font-serif font-bold text-[#004a77] mb-2">Siapa yang akan kita refleksikan hari ini?</h2>
+        <p class="text-gray-500 text-sm mb-6">Masukkan nama figur yang paling sering kamu ikuti. Kami akan menggunakan ini sebagai konteks untuk asesmen.</p>
+        <div class="mb-4">
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Figur</label>
+          <input id="fn" type="text" value="${figureName}" placeholder="cth. EXO, Taylor Swift, IShowSpeed"
+            class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition-all focus:border-[#004a77] focus:ring-2 focus:ring-[#004a77]/10 ${figureName ? 'bg-blue-50 border-transparent' : 'bg-white'}">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Jenis Figur</label>
+          <div class="relative">
+            <select id="ft" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none appearance-none focus:border-[#004a77] focus:ring-2 focus:ring-[#004a77]/10 bg-white">
+              <option value="" disabled ${!figureType ? 'selected' : ''}>Pilih kategori</option>
+              ${FIGURE_TYPES.map(t=>`<option value="${t.val}" ${figureType===t.val?'selected':''}>${t.label}</option>`).join('')}
+            </select>
+            <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    const [s,e] = STEPS[step].range;
+    content += `
+      <div class="mb-4">
+        <h2 class="text-2xl font-serif font-bold text-[#004a77] mb-2">${cfg.title}</h2>
+        <p class="text-gray-500 text-sm">Bacalah setiap pernyataan di bawah ini dengan seksama, kemudian pilih salah satu dari keempat pilihan jawaban yang paling menggambarkan atau mendekati kepribadian Anda dengan skala 1 (Sangat Tidak Sesuai) hingga 4 (Sangat Sesuai).</p>
+        ${step===1 ? `<p class="text-gray-500 text-sm mt-2">Catatan: <strong>[IDOL]</strong> dalam pernyataan bermakna idola atau bias Anda.</p>` : ''}
+      </div>
+      <div class="space-y-4 mb-6">
+        ${QUESTIONS.slice(s, e+1).map((q, i) => {
+          const qi = s+i;
+          return `<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <p class="font-medium text-gray-800 mb-4">${replaceIdol(q)}</p>
+            <div class="flex gap-2 mb-2">
+              ${[1,2,3,4].map(v=>`<button onclick="setAnswer(${qi},${v})" class="flex-1 py-3 rounded-lg border text-sm font-medium transition-colors ${answers[qi]===v ? 'text-white border-[#004a77]' : 'bg-white text-gray-700 border-gray-200 hover:border-[#004a77]/50'}" style="${answers[qi]===v ? 'background:#004a77' : ''}">${v}</button>`).join('')}
+            </div>
+            <div class="flex justify-between"><span class="text-xs text-gray-400">Sangat Tidak Sesuai</span><span class="text-xs text-gray-400">Sangat Sesuai</span></div>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  const isLast = step === 4;
+  content += `
+    <div class="flex justify-between">
+      <button onclick="prevStep()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gray-200 bg-white text-gray-500 text-sm font-medium hover:bg-gray-50 ${step===0?'invisible':''}">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg> Sebelumnya
+      </button>
+      ${isLast
+        ? `<button onclick="submitAssessment()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white text-sm font-semibold transition-colors ${ok?'hover:opacity-90':'opacity-60 cursor-not-allowed'}" style="background:${ok?'#004a77':'#93c5fd'}">
+            Kirim Asesmen <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+           </button>`
+        : `<button onclick="nextStep()" ${!ok?'disabled':''} class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white text-sm font-semibold transition-colors ${ok?'hover:opacity-90':'opacity-60 cursor-not-allowed'}" style="background:${ok?'#004a77':'#93c5fd'}">
+            Lanjut <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+           </button>`
+      }
+    </div>
+  `;
+
+  document.getElementById('app').innerHTML = content;
+
+  if (step === 0) {
+    document.getElementById('fn').addEventListener('input', e => { figureName = e.target.value; render(); });
+    document.getElementById('ft').addEventListener('change', e => { figureType = e.target.value; render(); });
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setAnswer(qi, val) { answers[qi] = val; render(); }
+function nextStep() { if (canProceed() && step < 4) { step++; render(); } }
+function prevStep() { if (step > 0) { step--; render(); } }
+
+function submitAssessment() {
+  if (!canProceed()) return;
+  const interest = answers.slice(0,7).reduce((a,b)=>a+b,0);
+  const knowledge = answers.slice(7,12).reduce((a,b)=>a+b,0);
+  const identification = answers.slice(12,18).reduce((a,b)=>a+b,0);
+  const interaction = answers.slice(18,22).reduce((a,b)=>a+b,0);
+  const total = interest + knowledge + identification + interaction;
+  const level = total <= 44 ? 'rendah' : total <= 66 ? 'sedang' : 'tinggi';
+  const record = {figureName, figureType, totalScore:total, attachmentLevel:level,
+    interestScore:interest, knowledgeScore:knowledge, identificationScore:identification, interactionScore:interaction,
+    answers:[...answers], createdAt: new Date().toISOString()};
+  PS.set('ps_latest', record);
+  const all = PS.get('ps_history', []);
+  all.unshift(record);
+  PS.set('ps_history', all.slice(0,20));
+  window.location.href = 'dashboard.html';
+}
+
+render();
+</script>
+</body>
+</html>

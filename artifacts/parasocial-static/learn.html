@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelajari – ParaScope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#004a77'},fontFamily:{serif:['Playfair Display','serif'],sans:['Poppins','sans-serif']}}}}</script>
+  <style>body{background:#FDFCF8;font-family:'Poppins',sans-serif;color:#1f2937}</style>
+</head>
+<body>
+<nav class="sticky top-0 z-50 bg-[#FDFCF8]/95 backdrop-blur-sm border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2"><img src="logo-parascope.png" class="h-8 w-8 object-contain"><span class="text-xl font-serif font-bold text-[#004a77]">ParaScope</span></a>
+    <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-600">
+      <a href="about.html" data-nav class="hover:text-[#004a77] transition-colors">Tentang Kami</a>
+      <a href="assessment.html" data-nav class="hover:text-[#004a77] transition-colors">Asesmen</a>
+      <a href="dashboard.html" data-nav class="hover:text-[#004a77] transition-colors">Dasbor</a>
+      <a href="learn.html" data-nav class="hover:text-[#004a77] transition-colors">Pelajari</a>
+      <a href="journal.html" data-nav class="hover:text-[#004a77] transition-colors">Jurnal</a>
+      <a href="challenge.html" data-nav class="hover:text-[#004a77] transition-colors">Tantangan</a>
+      <a href="community.html" data-nav class="hover:text-[#004a77] transition-colors">Komunitas</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-6 py-12">
+  <div class="mb-10">
+    <h1 class="text-4xl font-serif font-bold text-[#004a77] mb-2">Pusat Pengetahuan</h1>
+    <p class="text-gray-500">Jelajahi artikel-artikel psikologi yang dapat membantumu memahami hubungan parasosialmu dengan lebih baik.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="articles"></div>
+</main>
+
+<footer class="border-t border-gray-200 py-8 mt-8">
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+    <div class="flex items-center gap-2"><img src="logo-parascope.png" class="h-6 w-6 object-contain"><span class="text-sm text-gray-500">ParaScope</span></div>
+    <span class="text-sm text-gray-400 italic">Jelajahi koneksi digital Anda dengan rasa ingin tahu.</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+const ARTICLES = [
+  {
+    id: 1,
+    slug: 'apa-itu-parasosial',
+    category: 'Dasar-dasar',
+    readTime: '5 menit',
+    title: 'Apa Itu Hubungan Parasosial?',
+    summary: 'Pelajari konsep dasar hubungan parasosial dan mengapa hal ini bisa terjadi pada siapa saja di era media sosial.',
+    content: `Hubungan parasosial adalah jenis hubungan satu arah antara individu dan figur media — seperti aktor, musisi, influencer, atau tokoh publik lainnya. Meskipun figur media tersebut tidak mengenal kamu secara pribadi, kamu mungkin merasakan perasaan yang kuat terhadap mereka, seperti kepedulian, kegembiraan, atau bahkan rasa kehilangan.
+
+Istilah "parasosial" pertama kali diciptakan oleh sosiolog Donald Horton dan Richard Wohl pada tahun 1956. Mereka mengamati bagaimana penonton televisi sering merasa seolah-olah memiliki hubungan personal dengan para penyiar dan karakter di layar. Fenomena ini kemudian berkembang pesat dengan hadirnya media sosial dan platform streaming.
+
+**Mengapa Hubungan Parasosial Terjadi?**
+
+Otak manusia tidak selalu bisa membedakan antara interaksi sosial nyata dan yang dimediasi. Ketika kamu terus-menerus melihat dan mendengar seseorang, otak mulai memprosesnya seperti kenalan. Hal ini bisa memperkuat ikatan emosional meskipun tidak ada interaksi timbal balik.
+
+**Ciri-ciri Hubungan Parasosial:**
+- Merasa mengenal figur tersebut secara pribadi
+- Peduli dengan kehidupan dan kesejahteraan mereka
+- Merasakan emosi saat mereka mengalami sesuatu
+- Mengikuti perkembangan mereka secara rutin
+
+Hubungan parasosial tidak selalu negatif. Dalam banyak kasus, hal ini bisa memberikan rasa kebersamaan, hiburan, dan bahkan inspirasi. Namun penting untuk memahami batasnya agar tidak berdampak negatif pada kesehatan mental.`,
+  },
+  {
+    id: 2,
+    slug: 'psikologi-keterikatan',
+    category: 'Teori Psikologi',
+    readTime: '7 menit',
+    title: 'Psikologi di Balik Keterikatan dengan Idola',
+    summary: 'Temukan mengapa otak kita rentan membentuk ikatan emosional dengan tokoh publik dan bagaimana ini memengaruhi perilaku kita.',
+    content: `Mengapa kita bisa begitu terikat dengan seseorang yang belum pernah kita temui secara langsung? Jawabannya terletak pada cara kerja otak manusia dan kebutuhan psikologis yang mendasar.
+
+**Teori Kebutuhan Dasar**
+
+Menurut teori Self-Determination (Deci & Ryan, 1985), manusia memiliki tiga kebutuhan psikologis dasar: kompetensi, otonomi, dan keterkaitan. Hubungan parasosial dapat memenuhi kebutuhan keterkaitan, terutama bagi mereka yang mungkin merasa kesepian atau memiliki kesulitan dalam hubungan sosial biasa.
+
+**Mirror Neurons dan Empati**
+
+Mirror neurons adalah sel saraf yang aktif baik ketika kita melakukan suatu tindakan maupun ketika kita mengamati orang lain melakukannya. Ini menjelaskan mengapa kita bisa ikut merasakan emosi ketika idola kita menangis atau tertawa — otak kita secara harfiah "mencerminkan" pengalaman mereka.
+
+**Social Brain Hypothesis**
+
+Teori ini menyatakan bahwa otak manusia berkembang untuk mengelola hubungan sosial yang kompleks. Dalam konteks modern, otak kita memperlakukan figur media yang sering kita lihat sebagai bagian dari lingkaran sosial kita — meskipun hubungan itu tidak timbal balik.
+
+**Dampak pada Perilaku**
+
+Keterikatan dengan idola dapat memengaruhi:
+- Keputusan pembelian (membeli produk yang didukung idola)
+- Gaya berpakaian dan estetika personal
+- Nilai-nilai dan pandangan hidup
+- Cara berinteraksi dengan sesama penggemar
+
+Memahami mekanisme psikologis ini dapat membantumu lebih sadar dalam mengelola hubungan parasosialmu.`,
+  },
+  {
+    id: 3,
+    slug: 'tanda-parasosial-sehat',
+    category: 'Panduan',
+    readTime: '6 menit',
+    title: 'Tanda-tanda Hubungan Parasosial yang Sehat',
+    summary: 'Bagaimana membedakan keterikatan yang sehat dengan yang berlebihan? Pelajari indikatornya.',
+    content: `Tidak semua hubungan parasosial berdampak negatif. Faktanya, banyak orang mendapatkan manfaat positif dari mengidolakan seseorang. Kuncinya adalah memahami kapan hubungan tersebut masih berada dalam batas yang sehat.
+
+**Ciri-ciri Hubungan Parasosial yang Sehat:**
+
+1. **Hiburan dan kesenangan** — Kamu menikmati konten mereka tanpa merasa perlu terus-menerus memantau setiap aktivitas mereka.
+
+2. **Inspirasi positif** — Idolamu memotivasimu untuk berkembang, belajar hal baru, atau mengejar mimpi.
+
+3. **Komunitas yang suportif** — Menjadi penggemar membantumu terhubung dengan orang-orang yang memiliki minat serupa.
+
+4. **Keseimbangan** — Kamu masih memprioritaskan hubungan nyata, pekerjaan/sekolah, dan kesehatan diri.
+
+5. **Kesadaran realitas** — Kamu menyadari bahwa kamu tidak benar-benar mengenal figur tersebut secara personal.
+
+**Tanda-tanda yang Perlu Diwaspadai:**
+
+- Merasa cemas atau depresi ketika tidak bisa mengikuti aktivitas idola
+- Mengabaikan hubungan dan tanggung jawab di dunia nyata
+- Menghabiskan uang berlebihan untuk merchandise atau konten berbayar
+- Marah atau defensif ketika orang mengkritik idolamu
+- Percaya bahwa idolamu mengenal dan peduli padamu secara personal
+
+**Langkah Menuju Keseimbangan:**
+
+Jika kamu merasa hubunganmu dengan idola mulai tidak seimbang, cobalah untuk menetapkan batas waktu menonton konten, diversifikasi hobi dan minat, perkuat hubungan dengan orang-orang nyata di sekitarmu, dan gunakan jurnal refleksi untuk memahami emosimu.`,
+  },
+  {
+    id: 4,
+    slug: 'media-sosial-parasosial',
+    category: 'Dasar-dasar',
+    readTime: '5 menit',
+    title: 'Peran Media Sosial dalam Hubungan Parasosial',
+    summary: 'Bagaimana platform digital modern memperkuat dan membentuk hubungan parasosial generasi sekarang.',
+    content: `Media sosial telah mengubah cara kita berinteraksi dengan figur publik secara fundamental. Platform seperti Instagram, TikTok, YouTube, dan Twitter/X menciptakan ilusi kedekatan yang semakin kuat.
+
+**Ilusi Kedekatan Digital**
+
+Konten "di balik layar", cerita sehari-hari (Instagram Stories), dan siaran langsung membuat penggemar merasa seolah-olah mereka mengenal kehidupan pribadi idolanya. Ini berbeda dari era sebelumnya di mana bintang film atau musisi hanya terlihat dalam produksi yang dipoles.
+
+**Algoritma yang Memperkuat Keterikatan**
+
+Algoritma media sosial dirancang untuk memaksimalkan keterlibatan pengguna. Ini berarti konten yang kamu sukai dan sering tonton akan semakin sering muncul, menciptakan loop yang memperkuat paparan terhadap figur tertentu.
+
+**Fitur Interaktif dan Ilusi Hubungan Timbal Balik**
+
+Fitur seperti komentar, siaran langsung, polling, dan pertanyaan (Q&A) memberikan perasaan bahwa idola "mendengar" penggemar mereka. Ketika idola membalas komentar atau menyebut nama penggemar, perasaan terhubung semakin intensif.
+
+**Fandom Online sebagai Komunitas Sosial**
+
+Platform media sosial juga memungkinkan penggemar untuk terhubung satu sama lain, menciptakan komunitas yang solid. Ini memberikan manfaat sosial yang nyata: rasa memiliki, persahabatan, dan dukungan emosional.
+
+**Dampak Algoritmik yang Perlu Diperhatikan**
+
+Menggunakan media sosial dengan lebih sadar — misalnya dengan membatasi waktu layar, tidak hanya mengikuti akun yang berkaitan dengan satu figur, dan secara berkala me-reset algoritma — dapat membantumu menjaga keseimbangan.`,
+  },
+  {
+    id: 5,
+    slug: 'panduan-refleksi',
+    category: 'Panduan',
+    readTime: '8 menit',
+    title: 'Panduan Refleksi Diri untuk Penggemar',
+    summary: 'Langkah-langkah praktis untuk membantu kamu merefleksikan dan memahami hubunganmu dengan figur favoritmu.',
+    content: `Refleksi diri adalah alat yang kuat untuk memahami dan mengelola emosi serta perilaku kita. Bagi penggemar, refleksi dapat membantu memastikan bahwa kecintaan terhadap idola tetap menjadi sumber kebahagiaan, bukan kekhawatiran.
+
+**Mengapa Refleksi Itu Penting?**
+
+Seringkali kita tidak menyadari seberapa besar waktu, energi, dan emosi yang kita investasikan dalam mengikuti seseorang. Refleksi membantu kita melihat pola-pola ini dengan lebih jelas dan membuat pilihan yang lebih sadar.
+
+**Langkah-langkah Refleksi Diri:**
+
+**1. Audit Waktu**
+Catat berapa jam per hari yang kamu habiskan untuk mengikuti konten idolamu. Bandingkan dengan waktu yang kamu habiskan untuk hobi lain, hubungan nyata, dan pengembangan diri.
+
+**2. Identifikasi Pemicumu**
+Perhatikan situasi apa yang membuat kamu semakin intensif mengikuti idola. Apakah saat kesepian? Stres? Bosan? Memahami pemicu ini bisa membantumu menemukan cara yang lebih seimbang untuk memenuhi kebutuhanmu.
+
+**3. Periksa Dampak Emosionalmu**
+Apakah mengikuti idola membuat kamu merasa terinspirasi dan bahagia? Atau justru sering cemas, iri, atau kecewa? Emosi yang dominan menjadi petunjuk apakah hubungan ini sehat bagimu.
+
+**4. Hubungan Nyata**
+Evaluasi kualitas hubunganmu dengan orang-orang di sekitarmu. Apakah kamu lebih mudah berbicara tentang idolamu daripada tentang dirimu sendiri? Apakah temanmu atau keluargamu pernah menyatakan kekhawatiran?
+
+**5. Tetapkan Tujuan yang Seimbang**
+Buat komitmen kecil yang dapat diukur: misalnya, batasi waktu menonton konten menjadi 30 menit per hari, atau luangkan satu hari dalam seminggu tanpa media sosial.
+
+**Ingat:** Menjadi penggemar adalah bagian yang indah dari pengalaman manusia. Tujuannya bukan untuk berhenti mengidolakan seseorang, melainkan untuk memastikan bahwa hal itu memperkaya hidupmu, bukan menguranginya.`,
+  },
+];
+
+const catColors = {
+  'Dasar-dasar': 'bg-blue-100 text-blue-700',
+  'Teori Psikologi': 'bg-purple-100 text-purple-700',
+  'Panduan': 'bg-green-100 text-green-700',
+};
+
+// Store articles for access from detail page
+localStorage.setItem('ps_articles', JSON.stringify(ARTICLES));
+
+const grid = document.getElementById('articles');
+grid.innerHTML = ARTICLES.map(a => `
+  <a href="article.html?id=${a.id}" class="block bg-white border border-gray-100 rounded-3xl shadow-sm p-6 hover:shadow-md transition-shadow">
+    <div class="flex justify-between items-center mb-4">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold ${catColors[a.category]||'bg-gray-100 text-gray-600'}">${a.category}</span>
+      <span class="text-xs text-gray-400 flex items-center gap-1">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        ${a.readTime}
+      </span>
+    </div>
+    <h3 class="text-lg font-serif font-bold text-gray-900 mb-3">${a.title}</h3>
+    <p class="text-gray-500 text-sm leading-relaxed">${a.summary}</p>
+    <div class="mt-6 flex items-center gap-1 text-sm font-semibold" style="color:#004a77">
+      Baca Selengkapnya
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </div>
+  </a>`).join('');
+</script>
+</body>
+</html>

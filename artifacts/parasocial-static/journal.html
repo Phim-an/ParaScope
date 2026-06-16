@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal – ParaScope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:'#004a77'},fontFamily:{serif:['Playfair Display','serif'],sans:['Poppins','sans-serif']}}}}</script>
+  <style>body{background:#FDFCF8;font-family:'Poppins',sans-serif;color:#1f2937}</style>
+</head>
+<body>
+<nav class="sticky top-0 z-50 bg-[#FDFCF8]/95 backdrop-blur-sm border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-2"><img src="logo-parascope.png" class="h-8 w-8 object-contain"><span class="text-xl font-serif font-bold text-[#004a77]">ParaScope</span></a>
+    <div class="hidden md:flex gap-6 text-sm font-semibold text-gray-600">
+      <a href="about.html" data-nav class="hover:text-[#004a77] transition-colors">Tentang Kami</a>
+      <a href="assessment.html" data-nav class="hover:text-[#004a77] transition-colors">Asesmen</a>
+      <a href="dashboard.html" data-nav class="hover:text-[#004a77] transition-colors">Dasbor</a>
+      <a href="learn.html" data-nav class="hover:text-[#004a77] transition-colors">Pelajari</a>
+      <a href="journal.html" data-nav class="hover:text-[#004a77] transition-colors">Jurnal</a>
+      <a href="challenge.html" data-nav class="hover:text-[#004a77] transition-colors">Tantangan</a>
+      <a href="community.html" data-nav class="hover:text-[#004a77] transition-colors">Komunitas</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-4xl mx-auto px-6 py-12">
+  <div class="mb-10">
+    <h1 class="text-4xl font-serif font-bold text-[#004a77] mb-2">Jurnal Refleksi</h1>
+    <p class="text-gray-500">Refleksikan perasaanmu tentang hubunganmu dengan idola favoritmu. Jawaban akan disimpan di perangkat kamu.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8" id="question-cards"></div>
+
+  <!-- Entry Form -->
+  <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-8 mb-8" id="entry-form" style="display:none">
+    <h2 class="text-xl font-serif font-bold text-[#004a77] mb-2" id="form-question"></h2>
+    <p class="text-gray-400 text-sm mb-4">Tuliskan refleksimu di bawah ini</p>
+    <textarea id="entry-text" rows="6" placeholder="Mulai menulis..." class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm resize-none outline-none focus:border-[#004a77] focus:ring-2 focus:ring-[#004a77]/10 transition-all"></textarea>
+    <div class="flex justify-between items-center mt-4">
+      <button onclick="closeForm()" class="px-5 py-2 rounded-full border border-gray-200 text-sm text-gray-500 hover:bg-gray-50">Batal</button>
+      <button onclick="saveEntry()" class="px-6 py-2.5 rounded-full text-white text-sm font-semibold hover:opacity-90 transition-colors" style="background:#004a77">Simpan Catatan</button>
+    </div>
+  </div>
+
+  <!-- Entries List -->
+  <div id="entries-list"></div>
+</main>
+
+<footer class="border-t border-gray-200 py-8 mt-8">
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+    <div class="flex items-center gap-2"><img src="logo-parascope.png" class="h-6 w-6 object-contain"><span class="text-sm text-gray-500">ParaScope</span></div>
+    <span class="text-sm text-gray-400 italic">Jelajahi koneksi digital Anda dengan rasa ingin tahu.</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+const QUESTIONS = [
+  {id:'q1', title:'Perasaanku Hari Ini', text:'Bagaimana perasaanmu hari ini tentang idolamu? Adakah sesuatu yang membuat kamu senang, kecewa, atau khawatir?', icon:'❤️', color:'bg-red-50 border-red-100'},
+  {id:'q2', title:'Waktu dan Perhatian', text:'Berapa banyak waktu yang kamu habiskan untuk mengikuti konten idolamu hari ini? Bagaimana perasaanmu tentang hal itu?', icon:'⏰', color:'bg-amber-50 border-amber-100'},
+  {id:'q3', title:'Refleksi Keseimbangan', text:'Apakah ada aspek kehidupanmu yang mungkin terpinggirkan karena terlalu fokus pada idolamu? Apa yang ingin kamu ubah?', icon:'⚖️', color:'bg-blue-50 border-blue-100'},
+];
+
+let activeQ = null;
+
+function renderQuestions() {
+  document.getElementById('question-cards').innerHTML = QUESTIONS.map(q => `
+    <div onclick="openForm('${q.id}')" class="rounded-2xl border p-6 cursor-pointer hover:shadow-md transition-all ${q.color}">
+      <span class="text-2xl mb-3 block">${q.icon}</span>
+      <h3 class="font-serif font-bold text-gray-800 mb-2">${q.title}</h3>
+      <p class="text-xs text-gray-500 leading-relaxed">${q.text}</p>
+    </div>`).join('');
+}
+
+function openForm(qid) {
+  activeQ = QUESTIONS.find(q=>q.id===qid);
+  document.getElementById('form-question').textContent = activeQ.text;
+  document.getElementById('entry-text').value = '';
+  document.getElementById('entry-form').style.display = 'block';
+  document.getElementById('entry-form').scrollIntoView({behavior:'smooth'});
+}
+
+function closeForm() {
+  document.getElementById('entry-form').style.display = 'none';
+  activeQ = null;
+}
+
+function saveEntry() {
+  const text = document.getElementById('entry-text').value.trim();
+  if (!text || !activeQ) return;
+  const entries = PS.get('ps_journal', []);
+  entries.unshift({id: Date.now(), questionId: activeQ.id, question: activeQ.text, content: text, createdAt: new Date().toISOString()});
+  PS.set('ps_journal', entries);
+  closeForm();
+  renderEntries();
+}
+
+function deleteEntry(id) {
+  const entries = PS.get('ps_journal', []).filter(e => e.id !== id);
+  PS.set('ps_journal', entries);
+  renderEntries();
+}
+
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+
+function renderEntries() {
+  const entries = PS.get('ps_journal', []);
+  const el = document.getElementById('entries-list');
+  if (!entries.length) {
+    el.innerHTML = `<div class="text-center py-12 text-gray-400">
+      <p class="text-4xl mb-3">📖</p>
+      <p class="text-sm">Belum ada catatan. Pilih pertanyaan di atas untuk memulai refleksi.</p>
+    </div>`;
+    return;
+  }
+  el.innerHTML = `<h2 class="text-xl font-serif font-bold text-[#004a77] mb-4">Catatan Sebelumnya</h2>
+    <div class="space-y-4">
+    ${entries.map(e=>`
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+        <div class="flex justify-between items-start mb-3">
+          <p class="text-xs font-semibold text-[#004a77] bg-blue-50 px-3 py-1 rounded-full">${QUESTIONS.find(q=>q.id===e.questionId)?.title||'Refleksi'}</p>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400">${fmtDate(e.createdAt)}</span>
+            <button onclick="deleteEntry(${e.id})" class="text-xs text-red-400 hover:text-red-600 transition-colors">Hapus</button>
+          </div>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed">${e.content}</p>
+      </div>`).join('')}
+    </div>`;
+}
+
+renderQuestions();
+renderEntries();
+</script>
+</body>
+</html>

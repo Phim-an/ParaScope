@@ -165,11 +165,6 @@ export default function Assessment() {
                 <p className="text-gray-500 font-sans text-sm mb-2">
                   Bacalah setiap pernyataan di bawah ini dengan seksama, kemudian pilih salah satu dari keempat pilihan jawaban yang paling menggambarkan atau mendekati kepribadian Anda dengan skala 1 (Sangat Tidak Sesuai) hingga 4 (Sangat Sesuai).
                 </p>
-                {step === 2 && (
-                  <p className="text-gray-500 font-sans text-sm italic">
-                    Catatan: <strong className="font-bold">{(figureName || '[IDOL]')}</strong> dalam pernyataan bermakna idola atau bias Anda.
-                  </p>
-                )}
               </div>
 
               {QUESTIONS.slice(currentStepData.questionRange![0], currentStepData.questionRange![1] + 1).map((q, idx) => {
